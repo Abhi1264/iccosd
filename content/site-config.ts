@@ -949,8 +949,8 @@ For any other queries not covered above, please don't hesitate to contact us at 
       },
       {
         name: "Prof. Alexander Kocian",
-        position: "Dept. of Computer Science",
-        affiliation: "University of Pisa, Italy",
+        position: "Dept. of Engineering",
+        affiliation: "University of Basilicata, Italy",
         imageUrl: "/speakers/image2.jpeg",
       },
       {
