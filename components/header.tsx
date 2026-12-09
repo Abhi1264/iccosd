@@ -397,10 +397,11 @@ export function Header() {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              aria-label="Search site"
+              aria-keyshortcuts="Control+K Meta+K"
               className="inline-flex items-center gap-2 rounded-md border border-border bg-background px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-[border-color,background-color,color] duration-150 hover:border-border-strong hover:bg-surface-subtle hover:text-ink cursor-pointer"
             >
               <Search className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="sr-only">Search site</span>
               <kbd className="font-mono text-[11px] tracking-tight text-muted-foreground">
                 ⌘&nbsp;K
               </kbd>

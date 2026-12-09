@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { CTAButton } from "@/components/cta-button";
 
 interface HeroSectionProps {
@@ -78,27 +78,68 @@ export function HeroSection({
 
   const desktopBg = normalizeImagePath(backgroundImage);
   const mobileBg = normalizeImagePath(backgroundImageMobile ?? backgroundImage);
+  const heroAlt =
+    "Birla Institute of Technology Mesra main building with ICCoSD-2026, BIT Mesra, and IEEE emblems";
+
+  const {
+    props: { srcSet: desktopSrcSet },
+  } = getImageProps({
+    alt: heroAlt,
+    src: desktopBg,
+    width: 1920,
+    height: 1080,
+    sizes: "100vw",
+    quality: 75,
+  });
+
+  const {
+    props: { srcSet: mobileSrcSet, ...mobileImgProps },
+  } = getImageProps({
+    alt: heroAlt,
+    src: mobileBg,
+    width: 1080,
+    height: 1920,
+    sizes: "100vw",
+    quality: 75,
+  });
 
   return (
     <section className="relative min-h-[680px] sm:min-h-[740px] lg:min-h-[780px] flex flex-col justify-end overflow-hidden bg-[#152942]">
-      <Image
-        src={mobileBg}
-        alt="Birla Institute of Technology Mesra main building with ICCoSD-2026, BIT Mesra, and IEEE emblems"
-        fill
-        loading="eager"
+      <link
+        rel="preload"
+        as="image"
+        imageSrcSet={desktopSrcSet}
+        imageSizes="100vw"
+        media="(min-width: 768px)"
         fetchPriority="high"
-        sizes="100vw"
-        className="object-cover object-top md:hidden select-none pointer-events-none"
       />
-      <Image
-        src={desktopBg}
-        alt="Birla Institute of Technology Mesra main building with ICCoSD-2026, BIT Mesra, and IEEE emblems"
-        fill
-        loading="eager"
+      <link
+        rel="preload"
+        as="image"
+        imageSrcSet={mobileSrcSet}
+        imageSizes="100vw"
+        media="(max-width: 767px)"
         fetchPriority="high"
-        sizes="100vw"
-        className="hidden md:block object-cover object-top select-none pointer-events-none"
       />
+
+      {/* Art-directed <picture> ensures mobile downloads only the mobile hero and desktop downloads only desktop. */}
+      <picture>
+        <source
+          media="(min-width: 768px)"
+          srcSet={desktopSrcSet}
+          sizes="100vw"
+        />
+        <img
+          {...mobileImgProps}
+          alt={heroAlt}
+          srcSet={mobileSrcSet}
+          sizes="100vw"
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover object-top select-none pointer-events-none"
+        />
+      </picture>
 
       {/* Keep top clear for baked-in institutional emblems; subtle dark-blue lower scrim */}
       <div

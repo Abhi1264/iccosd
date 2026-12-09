@@ -11,15 +11,13 @@ import "./globals.css";
 
 const ibmPlexSans = IBM_Plex_Sans({
   subsets: ["latin"],
-  style: ["normal", "italic"],
   display: "swap",
   variable: "--font-ibm-plex-sans",
 });
 
 const newsreader = Newsreader({
+  weight: "600",
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
   display: "swap",
   variable: "--font-newsreader",
 });
@@ -98,7 +96,7 @@ export default function RootLayout({
         </div>
         <Footer />
         <BackToTopButton />
-        <Analytics />
+        {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>
   );

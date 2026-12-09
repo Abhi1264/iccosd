@@ -6,7 +6,7 @@ export interface SearchIndexEntry {
   text: string;
 }
 
-export interface SearchResultEntry {
+interface SearchResultEntry {
   href: string;
   label: string;
   snippet?: string;
