@@ -1,11 +1,5 @@
 import { siteConfig } from "@/content/site-config";
-import { searchEntries, type SearchIndexEntry } from "./search-utils";
-
-export type ContentSearchEntry = {
-  href: string;
-  label: string;
-  snippet?: string;
-};
+import type { SearchIndexEntry } from "./search-utils";
 
 const SEARCH_PAGES: Array<{ href: string; label: string; text: string }> = [
   {
@@ -195,52 +189,47 @@ const SEARCH_PAGES: Array<{ href: string; label: string; text: string }> = [
   },
 ];
 
-/** Strip markdown to plain text for search. */
+const MD_IMAGE = /!\[[^\]]*\]\([^)]*\)/g;
+const MD_LINK = /\[([^\]]+)\]\([^)]*\)/g;
+const MD_HEADING = /^#{1,6}\s+/gm;
+const MD_BOLD = /\*\*([^*]+)\*\*/g;
+const MD_ITALIC = /\*([^*]+)\*/g;
+const MD_BOLD_UNDER = /__([^_]+)__/g;
+const MD_ITALIC_UNDER = /_([^_]+)_/g;
+const MD_CODE = /`([^`]+)`/g;
+const MD_BULLET = /^\s*[-*+]\s+/gm;
+const MD_ORDERED = /^\s*\d+\.\s+/gm;
+const MULTI_SPACE = /\s+/g;
+
 function markdownToPlainText(md: string): string {
-  const text = md
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ") // images
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1") // links -> link text
-    .replace(/^#{1,6}\s+/gm, " ") // headings
-    .replace(/\*\*([^*]+)\*\*/g, "$1") // bold
-    .replace(/\*([^*]+)\*/g, "$1") // italic
-    .replace(/__([^_]+)__/g, "$1")
-    .replace(/_([^_]+)_/g, "$1")
-    .replace(/`([^`]+)`/g, "$1") // code
-    .replace(/^\s*[-*+]\s+/gm, " ") // list items
-    .replace(/^\s*\d+\.\s+/gm, " ") // numbered list
-    .replace(/\n+/g, " ")
-    .replace(/\s+/g, " ")
+  return md
+    .replace(MD_IMAGE, " ")
+    .replace(MD_LINK, "$1")
+    .replace(MD_HEADING, " ")
+    .replace(MD_BOLD, "$1")
+    .replace(MD_ITALIC, "$1")
+    .replace(MD_BOLD_UNDER, "$1")
+    .replace(MD_ITALIC_UNDER, "$1")
+    .replace(MD_CODE, "$1")
+    .replace(MD_BULLET, " ")
+    .replace(MD_ORDERED, " ")
+    .replace(MULTI_SPACE, " ")
     .trim();
-  return text;
 }
 
-export function buildContentIndex(): Map<
-  string,
-  { label: string; text: string }
-> {
-  const index = new Map<string, { label: string; text: string }>();
+export function getSearchIndexArray(): SearchIndexEntry[] {
+  const seen = new Set<string>();
+  const entries: SearchIndexEntry[] = [];
+
   for (const page of SEARCH_PAGES) {
-    if (!index.has(page.href)) {
-      index.set(page.href, {
-        label: page.label,
-        text: markdownToPlainText(page.text),
-      });
-    }
+    if (seen.has(page.href)) continue;
+    seen.add(page.href);
+    entries.push({
+      href: page.href,
+      label: page.label,
+      text: markdownToPlainText(page.text),
+    });
   }
 
-  return index;
-}
-
-/** Returns the full search index as an array for JSON export (build script) or server use. */
-export function getSearchIndexArray(): SearchIndexEntry[] {
-  const index = buildContentIndex();
-  return Array.from(index.entries()).map(([href, { label, text }]) => ({
-    href,
-    label,
-    text,
-  }));
-}
-
-export function searchContent(query: string): ContentSearchEntry[] {
-  return searchEntries(getSearchIndexArray(), query);
+  return entries;
 }

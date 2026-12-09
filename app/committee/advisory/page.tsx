@@ -1,13 +1,25 @@
 import { HeroSection } from "@/components/hero-section";
+import { InfoBlock } from "@/components/info-block";
 import { siteConfig } from "@/content/site-config";
-import { renderTextWithStrikethroughSegments } from "@/lib/formatted-date";
+import {
+  linkifyUrls,
+  renderTextWithStrikethroughSegments,
+} from "@/lib/formatted-date";
+import { buildPageMetadata } from "@/lib/seo";
 
 const advisoryContent = siteConfig.advisoryCommittee;
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: advisoryContent.title,
   description: advisoryContent.description,
-};
+  path: "/committee/advisory",
+  keywords: [
+    "Advisory Committee",
+    "International Advisory Committee",
+    "National Advisory Committee",
+    "ICCoSD-26",
+  ],
+});
 
 export default function AdvisoryCommittee() {
   const {
@@ -30,55 +42,65 @@ export default function AdvisoryCommittee() {
         backgroundImage={heroImage}
       />
 
-      <section className="py-16 md:py-24 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="mb-12">
-            <p className="text-lg text-foreground/80 text-center mb-8">
-              {intro}
-            </p>
-          </div>
+      <section className="bg-background py-14 md:py-20">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-12">
+          <p className="text-base sm:text-lg text-foreground leading-[1.8] max-w-[68ch]">
+            {intro}
+          </p>
 
-          <div className="space-y-12">
-
-            <div>
-              <h2 className="text-3xl font-bold text-primary mb-8">
+          <section aria-labelledby="international-advisory-heading">
+            <div className="flex items-center gap-4 mb-5">
+              <h2
+                id="international-advisory-heading"
+                className="font-serif text-2xl sm:text-3xl font-semibold text-ink shrink-0"
+              >
                 {internationalTitle}
               </h2>
-              <div className="space-y-3">
-                {international.map((member, idx) => (
-                  <div
-                    key={idx}
-                    className="p-4 rounded-lg border-l-4 border-gold-accent hover:shadow-md transition-shadow"
-                  >
-                    <p className="text-foreground font-medium">{member}</p>
-                  </div>
-                ))}
-              </div>
+              <div className="h-px flex-1 bg-border" aria-hidden="true" />
             </div>
 
+            <ul className="rounded-lg border border-border bg-surface overflow-hidden divide-y divide-border shadow-[0_2px_10px_-6px_rgba(15,27,45,0.06)]">
+              {international.map((member) => (
+                <li
+                  key={member}
+                  className="directory-item ledger-row px-5 py-4 sm:px-7 sm:py-5 hover:bg-background/90"
+                >
+                  <p className="text-[15px] sm:text-base text-ink leading-relaxed">
+                    {linkifyUrls(member)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
 
-            <div>
-              <h2 className="text-3xl font-bold text-primary mb-8">
+          <section aria-labelledby="national-advisory-heading">
+            <div className="flex items-center gap-4 mb-5">
+              <h2
+                id="national-advisory-heading"
+                className="font-serif text-2xl sm:text-3xl font-semibold text-ink shrink-0"
+              >
                 {nationalTitle}
               </h2>
-              <div className="space-y-3">
-                {national.map((member, idx) => (
-                  <div
-                    key={idx}
-                    className="p-4 rounded-lg border-l-4 border-teal-accent hover:shadow-md transition-shadow"
-                  >
-                    <p className="text-foreground font-medium">{member}</p>
-                  </div>
-                ))}
-              </div>
+              <div className="h-px flex-1 bg-border" aria-hidden="true" />
             </div>
-          </div>
 
-          <div className="mt-12 p-6 bg-blue-50 rounded-lg border-l-4 border-gold-accent">
-            <p className="text-foreground/80">
-              {renderTextWithStrikethroughSegments(note)}
-            </p>
-          </div>
+            <ul className="rounded-lg border border-border bg-surface overflow-hidden divide-y divide-border shadow-[0_2px_10px_-6px_rgba(15,27,45,0.06)]">
+              {national.map((member) => (
+                <li
+                  key={member}
+                  className="directory-item ledger-row px-5 py-4 sm:px-7 sm:py-5 hover:bg-background/90"
+                >
+                  <p className="text-[15px] sm:text-base text-ink leading-relaxed">
+                    {linkifyUrls(member)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <InfoBlock type="notice">
+            <p>{renderTextWithStrikethroughSegments(note)}</p>
+          </InfoBlock>
         </div>
       </section>
     </main>

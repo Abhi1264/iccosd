@@ -1,14 +1,23 @@
-import { HeroSection } from "@/components/hero-section";
 import { MapPin, Plane, Train, Car } from "lucide-react";
+import { HeroSection } from "@/components/hero-section";
+import { InfoBlock } from "@/components/info-block";
 import { siteConfig } from "@/content/site-config";
 import { renderTextWithStrikethroughSegments } from "@/lib/formatted-date";
+import { buildPageMetadata } from "@/lib/seo";
 
 const directionsContent = siteConfig.directions;
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: directionsContent.title,
   description: directionsContent.description,
-};
+  path: "/directions",
+  keywords: [
+    "How to Reach BIT Mesra",
+    "Ranchi Airport to BIT Mesra",
+    "Ranchi Railway Station to BIT Mesra",
+    "ICCoSD-26 Venue Directions",
+  ],
+});
 
 export default function Directions() {
   const {
@@ -28,6 +37,34 @@ export default function Directions() {
     distances,
     accommodation,
   } = directionsContent;
+
+  const transportCards = [
+    {
+      title: transportTitles.byAir,
+      body: renderTextWithStrikethroughSegments(byAir),
+      Icon: Plane,
+      accent: "border-t-crimson",
+    },
+    {
+      title: transportTitles.byTrain,
+      body: renderTextWithStrikethroughSegments(byTrain),
+      Icon: Train,
+      accent: "border-t-primary",
+    },
+    {
+      title: transportTitles.byRoad,
+      body: byRoad,
+      Icon: Car,
+      accent: "border-t-crimson",
+    },
+    {
+      title: transportTitles.localTransport,
+      body: localTransport,
+      Icon: MapPin,
+      accent: "border-t-primary",
+    },
+  ];
+
   return (
     <main>
       <HeroSection
@@ -36,14 +73,13 @@ export default function Directions() {
         backgroundImage={heroImage}
       />
 
-      <section className="py-16 md:py-24 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="mb-12 text-center">
-            <p className="text-lg text-foreground/80 text-justify">{intro}</p>
-          </div>
+      <section className="bg-background py-14 md:py-20">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-12">
+          <p className="text-base sm:text-lg text-foreground leading-[1.8] max-w-[68ch]">
+            {intro}
+          </p>
 
-
-          <div className="mb-12 rounded-lg overflow-hidden border border-gray-200 shadow-lg">
+          <div className="rounded-lg border border-border bg-surface p-2 shadow-[0_10px_28px_-14px_rgba(15,27,45,0.18)]">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d8860.198380764401!2d85.43843282694293!3d23.415091825241728!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f4fb53f0c27be7%3A0x66180c1cf3c5e704!2sBirla%20Institute%20of%20Technology%20-%20Mesra!5e0!3m2!1sen!2sin!4v1773163182875!5m2!1sen!2sin"
               width="600"
@@ -53,102 +89,81 @@ export default function Directions() {
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               title="BIT Mesra - Map Location"
-              className="w-full h-112.5 min-w-0"
+              className="w-full h-[380px] sm:h-[440px] rounded-md min-w-0"
             />
           </div>
 
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-
-            <div className="p-8 rounded-lg border-l-4 border-gold-accent hover:shadow-lg transition-shadow">
-              <div className="flex items-center gap-3 mb-4">
-                <Plane className="w-8 h-8 text-gold-accent" />
-                <h3 className="text-2xl font-bold text-primary">
-                  {transportTitles.byAir}
-                </h3>
-              </div>
-              <p className="space-y-3 text-foreground/80 whitespace-pre-line text-justify">
-                {renderTextWithStrikethroughSegments(byAir)}
-              </p>
-            </div>
-
-
-            <div className="p-8 rounded-lg border-l-4 border-teal-accent hover:shadow-lg transition-shadow">
-              <div className="flex items-center gap-3 mb-4">
-                <Train className="w-8 h-8 text-teal-accent" />
-                <h3 className="text-2xl font-bold text-primary">
-                  {transportTitles.byTrain}
-                </h3>
-              </div>
-              <p className="space-y-3 text-foreground/80 whitespace-pre-line text-justify">
-                {renderTextWithStrikethroughSegments(byTrain)}
-              </p>
-            </div>
-
-
-            <div className="p-8 rounded-lg border-l-4 border-gold-accent hover:shadow-lg transition-shadow">
-              <div className="flex items-center gap-3 mb-4">
-                <Car className="w-8 h-8 text-gold-accent" />
-                <h3 className="text-2xl font-bold text-primary">
-                  {transportTitles.byRoad}
-                </h3>
-              </div>
-              <p className="space-y-3 text-foreground/80 whitespace-pre-line text-justify">
-                {byRoad}
-              </p>
-            </div>
-
-
-            <div className="p-8 rounded-lg border-l-4 border-teal-accent hover:shadow-lg transition-shadow">
-              <div className="flex items-center gap-3 mb-4">
-                <MapPin className="w-8 h-8 text-teal-accent" />
-                <h3 className="text-2xl font-bold text-primary">
-                  {transportTitles.localTransport}
-                </h3>
-              </div>
-              <p className="space-y-3 text-foreground/80 whitespace-pre-line text-justify">
-                {localTransport}
-              </p>
-            </div>
-          </div>
-
-
-          <div className="bg-gold-accent/10 border-l-4 border-gold-accent p-8 rounded-lg mb-12">
-            <h3 className="text-2xl font-bold text-primary mb-4">
-              {locationTitle}
-            </h3>
-            <p className="space-y-3 text-foreground/80 whitespace-pre-line text-justify">
-              {renderTextWithStrikethroughSegments(location)}
-            </p>
-          </div>
-
-
-          <div className="space-y-6">
-            <h3 className="text-2xl font-bold text-primary">{distanceTitle}</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {distances.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="p-4 rounded-lg border border-gold-accent/20"
-                >
-                  <div className="flex justify-between items-center">
-                    <span className="font-bold text-primary">{item.city}</span>
-                    <span className="text-foreground/70">{item.distance}</span>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {transportCards.map(({ title, body, Icon, accent }) => (
+              <article
+                key={title}
+                className={`rounded-lg border border-border border-t-2 ${accent} bg-surface p-6 sm:p-7 transition-[border-color,box-shadow] duration-200 hover:border-border-strong hover:shadow-[0_12px_26px_-14px_rgba(15,27,45,0.14)]`}
+              >
+                <div className="flex items-center gap-3.5 mb-4">
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-background text-primary shrink-0">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
+                  <h2 className="font-serif text-xl sm:text-2xl font-semibold text-ink">
+                    {title}
+                  </h2>
                 </div>
-              ))}
-            </div>
+                <p className="text-[15px] sm:text-base text-foreground leading-[1.78] whitespace-pre-line">
+                  {body}
+                </p>
+              </article>
+            ))}
           </div>
 
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div className="lg:col-span-5">
+              <InfoBlock
+                title={locationTitle}
+                type="highlight"
+                headingLevel="h2"
+              >
+                <p className="whitespace-pre-line leading-[1.8]">
+                  {renderTextWithStrikethroughSegments(location)}
+                </p>
+              </InfoBlock>
+            </div>
 
-          <div className="mt-12 p-8 rounded-lg border-l-4 border-teal-accent">
-            <h3 className="text-2xl font-bold text-primary mb-4">
-              {accommodationTitle}
-            </h3>
-            <p className="text-foreground/80 whitespace-pre-line text-justify">
+            <section
+              aria-labelledby="distance-major-cities-heading"
+              className="lg:col-span-7 rounded-lg border border-border bg-surface p-6 sm:p-7"
+            >
+              <h2
+                id="distance-major-cities-heading"
+                className="font-serif text-xl sm:text-2xl font-semibold text-ink mb-5"
+              >
+                {distanceTitle}
+              </h2>
+              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {distances.map((item) => (
+                  <div
+                    key={item.city}
+                    className="flex items-center justify-between rounded-md border border-border bg-background/70 px-4 py-3 transition-colors hover:border-border-strong hover:bg-background"
+                  >
+                    <dt className="font-semibold text-ink text-[15px]">
+                      {item.city}
+                    </dt>
+                    <dd className="text-sm font-medium text-primary tabular-nums font-mono">
+                      {item.distance}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          </div>
+
+          <InfoBlock
+            title={accommodationTitle}
+            type="notice"
+            headingLevel="h2"
+          >
+            <p className="whitespace-pre-line leading-[1.8] max-w-[70ch]">
               {accommodation}
             </p>
-          </div>
+          </InfoBlock>
         </div>
       </section>
     </main>

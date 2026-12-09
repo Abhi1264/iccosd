@@ -1,12 +1,16 @@
 import { HeroSection } from "@/components/hero-section";
+import { InfoBlock } from "@/components/info-block";
 import { siteConfig } from "@/content/site-config";
+import { buildPageMetadata } from "@/lib/seo";
 
 const volunteersContent = siteConfig.studentVolunteers;
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: volunteersContent.title,
   description: volunteersContent.description,
-};
+  path: "/student-volunteers",
+  keywords: ["Student Volunteers", "BIT Mesra Students", "ICCoSD-26 Volunteers"],
+});
 
 export default function StudentVolunteers() {
   const {
@@ -26,33 +30,32 @@ export default function StudentVolunteers() {
         backgroundImage={heroImage}
       />
 
-      <section className="py-16 bg-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <div className="mb-12 text-center">
-            <p className="text-lg text-foreground/80">{intro}</p>
-          </div>
+      <section className="bg-background py-14 md:py-20">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-10">
+          <p className="text-base sm:text-lg text-foreground leading-[1.8] max-w-[68ch]">
+            {intro}
+          </p>
 
-          <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
-            {volunteers.map((volunteer, idx) => (
-              <div
-                key={idx}
-                className="p-5 rounded-lg border-l-4 border-gold-accent hover:shadow-md transition-shadow text-center md:text-left"
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            {volunteers.map((volunteer) => (
+              <li
+                key={volunteer}
+                className="ledger-row rounded-lg border border-border bg-surface px-5 py-4 transition-[border-color,background-color] hover:border-border-strong"
               >
-                <p className="text-lg font-semibold text-primary">
+                <p className="font-serif text-lg font-semibold text-ink">
                   {volunteer}
                 </p>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
 
-          <div className="bg-blue-50 p-8 rounded-lg border-l-4 border-gold-accent">
-            <h3 className="text-xl font-bold text-primary mb-4">
-              Volunteer Contributions
-            </h3>
-            <p className="text-foreground/80 whitespace-pre-line">
-              {contributions}
-            </p>
-          </div>
+          <InfoBlock
+            title="Volunteer Contributions"
+            type="notice"
+            headingLevel="h2"
+          >
+            <p className="whitespace-pre-line leading-[1.8]">{contributions}</p>
+          </InfoBlock>
         </div>
       </section>
     </main>

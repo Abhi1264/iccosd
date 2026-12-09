@@ -1,70 +1,53 @@
 import Link from "next/link";
+import Image from "next/image";
 import { HeroSection } from "@/components/hero-section";
 import { CTAButton } from "@/components/cta-button";
 import { InfoBlock } from "@/components/info-block";
 import { siteConfig } from "@/content/site-config";
 import {
-  FormattedDate,
+  DatesLedger,
+  linkifyUrls,
   renderTextWithStrikethroughSegments,
 } from "@/lib/formatted-date";
-import Image from "next/image";
+import { buildPageMetadata } from "@/lib/seo";
 
 const cfpContent = siteConfig.callForPapers;
+const BULLET_LINE_REGEX = /^(\s*)-\s+(.*)$/;
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: cfpContent.title,
   description: cfpContent.description,
-};
+  path: "/call-for-papers",
+  keywords: [
+    "Call for Papers",
+    "IEEE Xplore",
+    "VLSI & Embedded Systems",
+    "Signal & Image Processing",
+    "Next Generation Communication Systems",
+    "MEMS Sensors",
+  ],
+});
 
 function renderBulletList(content: string, className = "") {
-  const renderWithLinks = (text: string) => {
-    const urlRegex = /(https?:\/\/[^\s]+)/g;
-    const parts = text.split(urlRegex);
-
-    return parts.map((part, idx) => {
-      if (/^https?:\/\//.test(part)) {
-        return (
-          <a
-            key={`${part}-${idx}`}
-            href={part}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary underline underline-offset-2 hover:text-primary/80"
-          >
-            {part}
-          </a>
-        );
-      }
-
-      return <span key={`${part}-${idx}`}>{part}</span>;
+  const structuredItems = content
+    .split("\n")
+    .flatMap((line) => {
+      const match = line.match(BULLET_LINE_REGEX);
+      return match
+        ? [{ level: Math.floor(match[1].length / 2), text: match[2] }]
+        : [];
     });
-  };
-
-  const lines = content.split("\n").filter((line) => line.trim().length > 0);
-
-  const structuredItems = lines
-    .map((line) => {
-      const match = line.match(/^(\s*)-\s+(.*)$/);
-      if (!match) return null;
-
-      const [, spaces, text] = match;
-      return {
-        level: Math.floor(spaces.length / 2),
-        text,
-      };
-    })
-    .filter((item): item is { level: number; text: string } => item !== null);
 
   return (
     <ul
-      className={`list-disc ml-6 space-y-2 text-foreground/80 ${className}`.trim()}
+      className={`list-disc pl-5 space-y-2.5 text-foreground marker:text-crimson/70 ${className}`.trim()}
     >
       {structuredItems.map((item) => (
         <li
           key={`${item.level}-${item.text}`}
-          className={`leading-relaxed ${item.level > 0 ? "ml-6 list-[circle]" : ""}`}
+          className={`leading-[1.72] ${item.level > 0 ? "ml-5 list-[circle]" : ""}`}
         >
-          {renderWithLinks(item.text)}
+          {linkifyUrls(item.text)}
         </li>
       ))}
     </ul>
@@ -99,21 +82,37 @@ export default function CallForPapers() {
         backgroundImage={heroImage}
       />
 
-      <section className="py-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <InfoBlock title={noticeTitle} type="highlight">
-            <p className="text-justify">
-              {renderTextWithStrikethroughSegments(noticeBody)}
-            </p>
-          </InfoBlock>
-          <CTAButton href={cfpContent.registrationLink} className="mt-6">
-            Click this link to Submit Camera Ready Paper on CMT (follow the
-            instructions given below)
-          </CTAButton>
-          <section className="my-12">
-            <InfoBlock title="QR Code to Submit Your Paper" type="highlight">
-              <div className="flex flex-col items-center gap-6">
-                <div className="flex flex-col items-center">
+      <section className="bg-background py-14 md:py-20">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div className="lg:col-span-8 flex flex-col justify-between gap-6">
+              <InfoBlock
+                title={noticeTitle}
+                type="highlight"
+                headingLevel="h2"
+                className="flex-1"
+              >
+                <p>{renderTextWithStrikethroughSegments(noticeBody)}</p>
+              </InfoBlock>
+
+              <div>
+                <CTAButton
+                  href={cfpContent.registrationLink}
+                  newTab
+                  className="w-full sm:w-auto text-left sm:text-center"
+                >
+                  Click this link to Submit Camera Ready Paper on CMT (follow the
+                  instructions given below)
+                </CTAButton>
+              </div>
+            </div>
+
+            <div className="lg:col-span-4">
+              <div className="h-full rounded-lg border border-border bg-surface p-6 flex flex-col items-center justify-center text-center shadow-[0_2px_10px_-6px_rgba(15,27,45,0.08)]">
+                <h2 className="font-serif text-lg font-semibold text-ink mb-4">
+                  QR Code to Submit Your Paper
+                </h2>
+                <div className="rounded-md border border-border bg-white p-2.5 shadow-2xs">
                   <Image
                     src={cfpContent.registrationQrCode}
                     alt="Submission QR Code"
@@ -121,35 +120,41 @@ export default function CallForPapers() {
                     height={144}
                     className="w-36 h-36"
                   />
-                  <p className="text-sm text-foreground/80">
-                    Scan to submit your paper
-                  </p>
                 </div>
+                <p className="text-sm text-muted-foreground mt-3">
+                  Scan to submit your paper
+                </p>
               </div>
-            </InfoBlock>
-          </section>
+            </div>
+          </div>
 
-          <h2 className="text-3xl font-bold text-primary mt-12 mb-6">
-            {submissionGuidelinesTitle}
-          </h2>
+          <section
+            aria-labelledby="submission-guidelines-heading"
+            className="rounded-lg border border-border bg-surface p-7 sm:p-10 space-y-10 shadow-[0_2px_12px_-6px_rgba(15,27,45,0.05)]"
+          >
+            <h2
+              id="submission-guidelines-heading"
+              className="font-serif text-2xl sm:text-3xl font-semibold text-ink"
+            >
+              {submissionGuidelinesTitle}
+            </h2>
 
-          <div className="space-y-6">
             <div>
-              <h3 className="text-xl font-bold text-primary mb-3">
+              <h3 className="font-serif text-xl font-semibold text-ink mb-4">
                 {generalGuidelinesTitle}
               </h3>
-              {renderBulletList(generalGuidelines, "text-justify")}
+              {renderBulletList(generalGuidelines, "max-w-[70ch]")}
             </div>
 
-            <div>
-              <h3 className="text-xl font-bold text-primary mb-3">
+            <div className="border-t border-border pt-8">
+              <h3 className="font-serif text-xl font-semibold text-ink mb-4">
                 {acceptedPapersTitle}
               </h3>
-              <p className="mb-4 whitespace-pre-line text-justify">
+              <p className="whitespace-pre-line text-foreground leading-[1.8] max-w-[70ch]">
                 {acceptedPapers}{" "}
                 <Link
                   href="/registration#registration-process"
-                  className="text-primary underline underline-offset-2 hover:text-primary/80"
+                  className="text-primary font-medium underline decoration-primary/40 underline-offset-4 hover:text-crimson hover:decoration-crimson transition-colors"
                 >
                   Follow the registration process
                 </Link>
@@ -157,70 +162,57 @@ export default function CallForPapers() {
               </p>
             </div>
 
-            <div>
-              <h3 className="text-xl font-bold text-primary mb-3">
+            <div className="border-t border-border pt-8">
+              <h3 className="font-serif text-xl font-semibold text-ink mb-6">
                 {researchTopicsTitle}
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {topics.map((topic) => (
-                  <div key={topic.title}>
-                    <h4 className="font-bold text-primary mb-3 flex items-center gap-2">
-                      <span className="text-gold-accent">▸</span> {topic.title}
+                  <div
+                    key={topic.title}
+                    className="rounded-lg border border-border border-t-2 border-t-primary bg-background/70 p-6 transition-colors duration-200 hover:bg-surface hover:border-border-strong"
+                  >
+                    <h4 className="font-serif text-lg font-semibold text-ink mb-3.5 flex items-start gap-2">
+                      <span
+                        className="text-crimson shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      >
+                        ▸
+                      </span>
+                      <span>{topic.title}</span>
                     </h4>
-                    <ul className="space-y-2 text-sm text-foreground/80 ml-6">
+                    <ul className="space-y-2 text-sm text-foreground pl-5 list-disc marker:text-brass">
                       {topic.items.map((item) => (
-                        <li key={item}>• {item}</li>
+                        <li key={item} className="leading-relaxed">
+                          {item}
+                        </li>
                       ))}
                     </ul>
                   </div>
                 ))}
               </div>
             </div>
-          </div>
-        </div>
-      </section>
+          </section>
 
-      <section className="pb-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <h2 className="text-3xl font-bold text-primary mb-8 text-center">
-            {importantDatesTitle}
-          </h2>
-          <div className="space-y-3">
-            {dates.map((item, idx) => (
-              <div
-                key={idx}
-                className="flex flex-col md:flex-row md:justify-between p-4 bg-white rounded-lg border-l-4 border-gold-accent"
-              >
-                <span className="font-bold text-primary mb-1 md:mb-0">
-                  {"href" in item && item.href ? (
-                    <Link
-                      href={item.href}
-                      className="underline underline-offset-2 hover:text-primary/80"
-                    >
-                      {item.label}
-                    </Link>
-                  ) : (
-                    item.label
-                  )}
-                </span>
-                <FormattedDate
-                  text={item.date}
-                  className="text-foreground/70"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+          <section aria-labelledby="cfp-important-dates-heading">
+            <h2
+              id="cfp-important-dates-heading"
+              className="font-serif text-2xl sm:text-3xl font-semibold text-ink mb-6"
+            >
+              {importantDatesTitle}
+            </h2>
 
-      <section className="pb-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="text-center">
-            <p className="text-foreground/80 mb-6 whitespace-pre-line text-justify">
+            <DatesLedger dates={dates} />
+          </section>
+
+          <section className="rounded-lg border border-border bg-surface p-7 sm:p-9 text-center">
+            <p className="text-foreground leading-relaxed max-w-2xl mx-auto mb-6 whitespace-pre-line">
               {ctaText}
             </p>
-            <CTAButton href="/contact">{contactButtonText}</CTAButton>
-          </div>
+            <CTAButton href="/contact" variant="secondary">
+              {contactButtonText}
+            </CTAButton>
+          </section>
         </div>
       </section>
     </main>

@@ -1,14 +1,28 @@
-import { HeroSection } from "@/components/hero-section";
 import { Mail, Phone, MapPin } from "lucide-react";
-import { siteConfig } from "@/content/site-config";
+import { HeroSection } from "@/components/hero-section";
 import { MarkdownContent } from "@/components/markdown-content";
+import { CopyButton } from "@/components/copy-button";
+import { siteConfig } from "@/content/site-config";
+import { buildPageMetadata } from "@/lib/seo";
 
 const contactContent = siteConfig.contact;
+const NON_DIGITS_REGEX = /\D/g;
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: contactContent.title,
   description: contactContent.description,
-};
+  path: "/contact",
+  keywords: [
+    "Contact ICCoSD-26",
+    "BIT Mesra ECE Contact",
+    "Conference Organizing Contacts",
+  ],
+});
+
+function toTelHref(phone: string): string | null {
+  const digits = phone.replace(NON_DIGITS_REGEX, "");
+  return digits.length >= 7 ? `tel:+${digits}` : null;
+}
 
 export default function Contact() {
   const {
@@ -30,6 +44,8 @@ export default function Contact() {
     content,
   } = contactContent;
 
+  const mainPhoneHref = toTelHref(mainPhone);
+
   return (
     <main>
       <HeroSection
@@ -38,87 +54,161 @@ export default function Contact() {
         backgroundImage={heroImage}
       />
 
-      <section className="py-16 md:py-24 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+      <section className="bg-background py-14 md:py-20">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-12">
           <div>
-            <h2 className="text-3xl font-bold text-primary mb-8">
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-ink mb-8">
               {contactInfoTitle}
             </h2>
 
-            <div className="space-y-8">
-
-              <div>
-                <h3 className="text-xl font-bold text-primary mb-4">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div className="lg:col-span-5 rounded-lg border border-border bg-surface p-6 sm:p-7 shadow-[0_2px_10px_-6px_rgba(15,27,45,0.06)]">
+                <h3 className="font-serif text-xl font-semibold text-ink mb-6 pb-3 border-b border-border">
                   {generalInquiriesTitle}
                 </h3>
-                <div className="space-y-4">
-                  <div className="flex gap-4">
-                    <MapPin className="w-6 h-6 text-gold-accent shrink-0 mt-1" />
+
+                <div className="space-y-6">
+                  <div className="flex gap-3.5">
+                    <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border bg-background text-primary mt-0.5">
+                      <MapPin className="h-4 w-4" aria-hidden="true" />
+                    </div>
                     <div>
-                      <p className="font-bold text-foreground">
+                      <p className="text-sm font-semibold text-ink mb-1">
                         {addressLabel}
                       </p>
-                      <p className="text-foreground/70">
+                      <address className="not-italic text-sm text-foreground leading-relaxed">
                         {department?.name}
                         <br />
                         {department?.institution}
                         <br />
                         {department?.city}, {department?.state}-
                         {department?.pincode}, {department?.country}
+                      </address>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-3.5">
+                    <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border bg-background text-primary mt-0.5">
+                      <Mail className="h-4 w-4" aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-ink mb-1">
+                        {emailLabel}
                       </p>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <a
+                          href={`mailto:${mainEmail}`}
+                          className="text-sm font-medium text-primary underline decoration-primary/40 underline-offset-4 hover:text-crimson hover:decoration-crimson transition-colors break-all"
+                        >
+                          {mainEmail}
+                        </a>
+                        <CopyButton
+                          value={mainEmail}
+                          label="Copy email address"
+                          copiedLabel="Email address copied"
+                          iconOnly
+                        />
+                      </div>
                     </div>
                   </div>
 
-                  <div className="flex gap-4">
-                    <Mail className="w-6 h-6 text-gold-accent shrink-0 mt-1" />
-                    <div>
-                      <p className="font-bold text-foreground">{emailLabel}</p>
-                      <a
-                        href={`mailto:${mainEmail}`}
-                        className="text-primary hover:text-gold-accent transition-colors"
-                      >
-                        {mainEmail}
-                      </a>
+                  <div className="flex gap-3.5">
+                    <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border bg-background text-primary mt-0.5">
+                      <Phone className="h-4 w-4" aria-hidden="true" />
                     </div>
-                  </div>
-
-                  <div className="flex gap-4">
-                    <Phone className="w-6 h-6 text-gold-accent shrink-0 mt-1" />
                     <div>
-                      <p className="font-bold text-foreground">{phoneLabel}</p>
-                      <p className="text-foreground/70">{mainPhone}</p>
+                      <p className="text-sm font-semibold text-ink mb-1">
+                        {phoneLabel}
+                      </p>
+                      {mainPhoneHref ? (
+                        <a
+                          href={mainPhoneHref}
+                          className="text-sm font-medium text-primary underline decoration-primary/40 underline-offset-4 hover:text-crimson hover:decoration-crimson transition-colors tabular-nums"
+                        >
+                          {mainPhone}
+                        </a>
+                      ) : (
+                        <p className="text-sm text-foreground tabular-nums">
+                          {mainPhone}
+                        </p>
+                      )}
                     </div>
                   </div>
                 </div>
               </div>
 
+              <div className="lg:col-span-7 rounded-lg border border-border bg-surface overflow-hidden shadow-[0_2px_10px_-6px_rgba(15,27,45,0.06)]">
+                <div className="px-6 py-5 sm:px-7 border-b border-border bg-background/60">
+                  <h3 className="font-serif text-xl font-semibold text-ink">
+                    {keyContactsTitle}
+                  </h3>
+                </div>
+                <div className="divide-y divide-border">
+                  {organizingContacts.map((c) => {
+                    const telHref = toTelHref(c.phone);
+                    return (
+                      <div
+                        key={`${c.role}-${c.name}`}
+                        className="ledger-row px-6 py-4 sm:px-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 hover:bg-background/80"
+                      >
+                        <p className="text-xs font-semibold text-crimson">
+                          {c.role}
+                        </p>
+                        <p className="text-sm sm:text-[15px] text-ink">
+                          {c.name}:{" "}
+                          {telHref ? (
+                            <a
+                              href={telHref}
+                              className="font-medium text-primary underline decoration-primary/35 underline-offset-4 hover:text-crimson hover:decoration-crimson transition-colors tabular-nums"
+                            >
+                              {c.phone}
+                            </a>
+                          ) : (
+                            c.phone
+                          )}
+                        </p>
+                      </div>
+                    );
+                  })}
 
-              <div>
-                <h3 className="text-xl font-bold text-primary mb-4">
-                  {keyContactsTitle}
-                </h3>
-                <div className="space-y-3 text-foreground/80">
-                  {organizingContacts.map((c) => (
-                    <div key={`${c.role}-${c.name}`}>
-                      <p className="font-bold text-primary">{c.role}</p>
-                      <p>
-                        {c.name}: {c.phone}
-                      </p>
-                    </div>
-                  ))}
-                  {secretaries.map((s) => (
-                    <div key={s.name}>
-                      <p className="font-bold text-primary">{s.title}</p>
-                      <p>
-                        {s.name}: {s.phone}
-                      </p>
-                    </div>
-                  ))}
+                  {secretaries.map((s) => {
+                    const telHref = toTelHref(s.phone);
+                    return (
+                      <div
+                        key={s.name}
+                        className="ledger-row px-6 py-4 sm:px-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 hover:bg-background/80"
+                      >
+                        <p className="text-xs font-semibold text-primary">
+                          {s.title}
+                        </p>
+                        <p className="text-sm sm:text-[15px] text-ink">
+                          {s.name}:{" "}
+                          {telHref ? (
+                            <a
+                              href={telHref}
+                              className="font-medium text-primary underline decoration-primary/35 underline-offset-4 hover:text-crimson hover:decoration-crimson transition-colors tabular-nums"
+                            >
+                              {s.phone}
+                            </a>
+                          ) : (
+                            s.phone
+                          )}
+                        </p>
+                      </div>
+                    );
+                  })}
+
                   {quickContacts.map((q) => (
-                    <div key={q.category}>
-                      <p className="font-bold text-primary">{q.category}</p>
-                      <p>
-                        {q.person}: {q.phone}
+                    <div
+                      key={q.category}
+                      className="ledger-row px-6 py-4 sm:px-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 hover:bg-background/80"
+                    >
+                      <p className="text-xs font-semibold text-muted-foreground">
+                        {q.category}
+                      </p>
+                      <p className="text-sm sm:text-[15px] text-ink">
+                        {q.person}:{" "}
+                        <span className="text-muted-foreground">{q.phone}</span>
                       </p>
                     </div>
                   ))}
@@ -127,13 +217,18 @@ export default function Contact() {
             </div>
           </div>
 
-
-          <div className="mt-12 p-8 rounded-lg border-l-4 border-gold-accent">
-            <h3 className="text-2xl font-bold text-primary mb-4">
+          <section
+            aria-labelledby="department-contact-heading"
+            className="rounded-lg border border-border border-l-[3px] border-l-crimson bg-surface p-7 sm:p-10 shadow-[0_2px_12px_-6px_rgba(15,27,45,0.05)]"
+          >
+            <h2
+              id="department-contact-heading"
+              className="font-serif text-2xl sm:text-3xl font-semibold text-ink mb-6"
+            >
               {department?.name}
-            </h3>
-            <MarkdownContent content={content} className="text-justify" />
-          </div>
+            </h2>
+            <MarkdownContent content={content} className="max-w-[70ch]" />
+          </section>
         </div>
       </section>
     </main>

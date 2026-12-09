@@ -1,13 +1,21 @@
 import Image from "next/image";
 import { HeroSection } from "@/components/hero-section";
 import { siteConfig } from "@/content/site-config";
+import { buildPageMetadata } from "@/lib/seo";
 
 const keynoteContent = siteConfig.keynoteSpeakers;
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: keynoteContent.title,
   description: keynoteContent.description,
-};
+  path: "/keynote-speakers",
+  keywords: [
+    "Keynote Speakers",
+    "Invited Speakers",
+    "IEEE Plenary Speakers",
+    ...keynoteContent.featuredSpeakers.map((s) => s.name),
+  ],
+});
 
 export default function KeynoteSpeakers() {
   const { heroTitle, heroSubtitle, heroImage, featuredSpeakers } =
@@ -21,39 +29,48 @@ export default function KeynoteSpeakers() {
         backgroundImage={heroImage}
       />
 
-      <section className="py-16 md:py-24 bg-white">
+      <section
+        aria-labelledby="keynote-speakers-heading"
+        className="bg-background py-16 md:py-22"
+      >
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <h2 className="text-3xl font-bold text-primary mb-2 text-center">
-            Keynote &amp; Invited Speakers
-          </h2>
-          <p className="text-center text-foreground/60 mb-12">
-            Distinguished experts from leading institutions worldwide
-          </p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8">
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <h2
+              id="keynote-speakers-heading"
+              className="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-tight"
+            >
+              Keynote &amp; Invited Speakers
+            </h2>
+            <p className="mt-3 text-base text-muted-foreground">
+              Distinguished experts from leading institutions worldwide
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
             {featuredSpeakers.map((speaker) => (
-              <div
+              <article
                 key={speaker.name}
-                className="flex flex-col items-center text-center group"
+                className="group flex flex-col items-center text-center rounded-lg border border-border bg-surface p-6 sm:p-7 transition-[border-color,box-shadow] duration-200 hover:border-border-strong hover:shadow-[0_14px_30px_-16px_rgba(15,27,45,0.16)]"
               >
-                <div className="relative w-32 h-32 md:w-40 md:h-40 mb-4 rounded-full overflow-hidden border-4 border-gold-accent shadow-md group-hover:shadow-lg transition-shadow">
+                <div className="relative h-32 w-32 sm:h-36 sm:w-36 mb-5 rounded-full overflow-hidden ring-2 ring-border-strong ring-offset-4 ring-offset-surface bg-surface-subtle transition-[box-shadow,transform] duration-200 group-hover:ring-crimson/70">
                   <Image
                     src={speaker.imageUrl}
                     alt={speaker.name}
                     fill
-                    className="object-cover object-top"
-                    sizes="(max-width: 768px) 128px, 160px"
+                    className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                    sizes="(max-width: 640px) 128px, 144px"
                   />
                 </div>
-                <h3 className="text-sm md:text-base font-bold text-primary leading-tight">
+                <h3 className="font-serif text-lg font-semibold text-ink leading-snug">
                   {speaker.name}
                 </h3>
-                <p className="text-xs md:text-sm text-foreground/70 mt-1">
+                <p className="text-sm text-foreground mt-2 leading-relaxed">
                   {speaker.position}
                 </p>
-                <p className="text-xs text-gold-accent font-medium mt-0.5">
+                <p className="text-xs font-medium text-primary mt-2 pt-2 border-t border-border/70 w-full leading-relaxed">
                   {speaker.affiliation}
                 </p>
-              </div>
+              </article>
             ))}
           </div>
         </div>

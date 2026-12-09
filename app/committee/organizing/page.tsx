@@ -1,12 +1,20 @@
 import { HeroSection } from "@/components/hero-section";
 import { siteConfig } from "@/content/site-config";
+import { buildPageMetadata } from "@/lib/seo";
 
 const organizingContent = siteConfig.organizingCommittee;
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: organizingContent.title,
   description: organizingContent.description,
-};
+  path: "/committee/organizing",
+  keywords: [
+    "Organizing Committee",
+    "BIT Mesra ECE",
+    "ICCoSD-26 Chairs",
+    "Conference Convenor",
+  ],
+});
 
 export default function OrganizingCommittee() {
   const {
@@ -20,6 +28,20 @@ export default function OrganizingCommittee() {
     sectionTitles,
   } = organizingContent;
 
+  const extraSections = [
+    { id: "publicity", title: sectionTitles.publicity, members: publicity },
+    {
+      id: "accommodation",
+      title: sectionTitles.accommodation,
+      members: accommodation,
+    },
+    {
+      id: "registration",
+      title: sectionTitles.registration,
+      members: registration,
+    },
+  ];
+
   return (
     <main>
       <HeroSection
@@ -28,102 +50,75 @@ export default function OrganizingCommittee() {
         backgroundImage={heroImage}
       />
 
-      <section className="py-16 md:py-24 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="space-y-12">
-            {Object.entries(committee).map(([section, members]) => (
-              <div key={section}>
-                <h2 className="text-2xl font-bold text-primary mb-6 capitalize">
+      <section className="bg-background py-14 md:py-20">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-12">
+          {Object.entries(committee).map(([section, members]) => (
+            <section key={section} aria-labelledby={`committee-${section}`}>
+              <div className="flex items-center gap-4 mb-5">
+                <h2
+                  id={`committee-${section}`}
+                  className="font-serif text-2xl sm:text-[1.65rem] font-semibold text-ink capitalize shrink-0"
+                >
                   {section.replace(/([A-Z])/g, " $1").trim()}
                 </h2>
-                <div className="space-y-4">
-                  {members.map((member, idx) => (
-                    <div
-                      key={idx}
-                      className="p-6 rounded-lg border-l-4 border-gold-accent hover:shadow-md transition-shadow"
-                    >
-                      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
-                        <div>
-                          <p className="text-sm font-semibold text-gold-accent uppercase tracking-wide">
-                            {member.title}
-                          </p>
-                          <h3 className="text-lg font-bold text-primary mt-1">
-                            {member.name}
-                          </h3>
-                        </div>
-                        <p className="text-sm text-foreground/70 md:text-right">
-                          {member.position}
+                <div className="h-px flex-1 bg-border" aria-hidden="true" />
+              </div>
+
+              <div className="rounded-lg border border-border bg-surface overflow-hidden divide-y divide-border shadow-[0_2px_10px_-6px_rgba(15,27,45,0.06)]">
+                {members.map((member) => (
+                  <div
+                    key={`${member.title}-${member.name}`}
+                    className="ledger-row px-5 py-4 sm:px-7 sm:py-5 hover:bg-background/90"
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-6">
+                      <div>
+                        <p className="text-xs font-semibold text-crimson tracking-wide">
+                          {member.title}
                         </p>
+                        <h3 className="font-serif text-lg sm:text-xl font-semibold text-ink mt-0.5">
+                          {member.name}
+                        </h3>
                       </div>
+                      <p className="text-sm text-muted-foreground sm:text-right">
+                        {member.position}
+                      </p>
                     </div>
-                  ))}
-                </div>
+                  </div>
+                ))}
               </div>
-            ))}
+            </section>
+          ))}
 
-            {publicity.length > 0 && (
-              <div>
-                <h2 className="text-2xl font-bold text-primary mb-6">
-                  {sectionTitles.publicity}
-                </h2>
-                <div className="space-y-4">
-                  {publicity.map((member, idx) => (
+          {extraSections.map((group) =>
+            group.members.length > 0 ? (
+              <section key={group.id} aria-labelledby={`committee-${group.id}`}>
+                <div className="flex items-center gap-4 mb-5">
+                  <h2
+                    id={`committee-${group.id}`}
+                    className="font-serif text-2xl sm:text-[1.65rem] font-semibold text-ink shrink-0"
+                  >
+                    {group.title}
+                  </h2>
+                  <div className="h-px flex-1 bg-border" aria-hidden="true" />
+                </div>
+                <div className="rounded-lg border border-border bg-surface overflow-hidden divide-y divide-border">
+                  {group.members.map((member) => (
                     <div
-                      key={idx}
-                      className="p-4 rounded-lg border-l-4 border-teal-accent"
+                      key={`${member.name}-${member.position}`}
+                      className="ledger-row px-5 py-4 sm:px-7 hover:bg-background/90"
                     >
-                      <h3 className="font-bold text-primary">{member.name}</h3>
-                      <p className="text-sm text-foreground/70">
+                      <h3 className="font-serif text-lg font-semibold text-ink">
+                        {member.name}
+                      </h3>
+                      <p className="text-sm text-muted-foreground mt-0.5">
                         {member.position}
                       </p>
                     </div>
                   ))}
                 </div>
-              </div>
-            )}
-
-            {accommodation.length > 0 && (
-              <div>
-                <h2 className="text-2xl font-bold text-primary mb-6">
-                  {sectionTitles.accommodation}
-                </h2>
-                <div className="space-y-4">
-                  {accommodation.map((member, idx) => (
-                    <div
-                      key={idx}
-                      className="p-4 rounded-lg border-l-4 border-teal-accent"
-                    >
-                      <h3 className="font-bold text-primary">{member.name}</h3>
-                      <p className="text-sm text-foreground/70">
-                        {member.position}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {registration.length > 0 && (
-              <div>
-                <h2 className="text-2xl font-bold text-primary mb-6">
-                  {sectionTitles.registration}
-                </h2>
-                <div className="space-y-4">
-                  {registration.map((member, idx) => (
-                    <div
-                      key={idx}
-                      className="p-4 rounded-lg border-l-4 border-teal-accent"
-                    >
-                      <h3 className="font-bold text-primary">{member.name}</h3>
-                      <p className="text-sm text-foreground/70">
-                        {member.position}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
+              </section>
+            ) : null,
+          )}
         </div>
       </section>
     </main>

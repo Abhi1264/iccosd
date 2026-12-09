@@ -2,14 +2,13 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { type ComponentProps, useCallback } from "react";
+import { type ComponentProps } from "react";
 
 type IntentLinkProps = Omit<ComponentProps<typeof Link>, "prefetch">;
 
-/**
- * Link that prefetches only on hover/focus (intent), not when in viewport.
- * Use for secondary links (footer, dropdowns, in-content). Use default Link for high-value nav (logo, main nav, CTAs).
- */
+const prefetchedPaths = new Set<string>();
+
+/** Prefetches internal routes once on hover/focus instead of on viewport entry. */
 export function IntentLink({
   href,
   onMouseEnter,
@@ -18,11 +17,16 @@ export function IntentLink({
 }: IntentLinkProps) {
   const router = useRouter();
 
-  const prefetchOnIntent = useCallback(() => {
-    if (typeof href === "string" && href.startsWith("/")) {
+  const prefetchOnIntent = () => {
+    if (
+      typeof href === "string" &&
+      href.startsWith("/") &&
+      !prefetchedPaths.has(href)
+    ) {
+      prefetchedPaths.add(href);
       router.prefetch(href);
     }
-  }, [href, router]);
+  };
 
   return (
     <Link

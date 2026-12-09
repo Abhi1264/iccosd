@@ -159,7 +159,7 @@ At least one author of each accepted paper must register to present. Participati
       { title: "Camera Ready Submission", href: "/camera-ready-submission", icon: "FileText" },
       { title: "Keynote Speakers", href: "/keynote-speakers", icon: "Users" },
       { title: "Directions", href: "/directions", icon: "MapPin" },
-      { title: "Committee", href: "/committee/organizing", icon: "Building2" },
+      { title: "Committees", href: "/committee/organizing", icon: "Building2" },
     ],
     importantDates: [
       { label: "Conference Date", value: "17th - 18th December, 2026" },
@@ -197,7 +197,7 @@ At least one author of each accepted paper must register to present. Participati
         ],
       },
       {
-        title: "Committee",
+        title: "Committees",
         links: [
           { label: "Organizing Committee", href: "/committee/organizing" },
           { label: "Technical Program", href: "/committee/technical" },
@@ -211,7 +211,6 @@ At least one author of each accepted paper must register to present. Participati
           { label: "Student Volunteers", href: "/student-volunteers" },
           { label: "Directions", href: "/directions" },
           { label: "Contact Us", href: "/contact" },
-          { label: "Privacy Policy", href: "/privacy" },
         ],
       },
     ],

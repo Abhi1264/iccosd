@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { CTAButton } from "@/components/cta-button";
 
 interface HeroSectionProps {
@@ -9,6 +10,13 @@ interface HeroSectionProps {
   organizedBy?: string;
   ctaText?: string;
   ctaLink?: string;
+  variant?: "home" | "page";
+}
+
+function normalizeImagePath(src: string): string {
+  if (!src) return "/hero-conference.jpg";
+  if (src.startsWith("/") || src.startsWith("http")) return src;
+  return `/${src}`;
 }
 
 export function HeroSection({
@@ -20,55 +28,127 @@ export function HeroSection({
   organizedBy,
   ctaText,
   ctaLink = "#",
+  variant,
 }: HeroSectionProps) {
-  const mobileBg = backgroundImageMobile ?? backgroundImage;
+  const resolvedVariant =
+    variant ?? (ctaText || organizedBy ? "home" : "page");
+
+  if (resolvedVariant === "page") {
+    return (
+      <section className="relative overflow-hidden bg-ink text-white border-b border-ink">
+        <Image
+          src="/hero-conference.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-center opacity-[0.18] select-none pointer-events-none"
+          aria-hidden="true"
+        />
+        <div
+          className="academic-grid-pattern absolute inset-0 pointer-events-none"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 bg-linear-to-r from-[#09121F]/95 via-ink/85 to-[#0B3554]/75 pointer-events-none"
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-12 sm:pt-16 sm:pb-16">
+          <div className="hero-reveal max-w-3xl">
+            {title ? (
+              <h1 className="font-serif text-3xl sm:text-4xl md:text-[2.75rem] font-semibold leading-[1.15] tracking-[-0.015em] text-white">
+                {title}
+              </h1>
+            ) : null}
+            {subtitle ? (
+              <p className="mt-3.5 text-base sm:text-lg text-white/80 leading-relaxed max-w-2xl whitespace-pre-line">
+                {subtitle}
+              </p>
+            ) : null}
+          </div>
+        </div>
+
+        <div
+          className="relative z-10 h-[2px] w-full bg-linear-to-r from-crimson via-brass-light to-primary"
+          aria-hidden="true"
+        />
+      </section>
+    );
+  }
+
+  const desktopBg = normalizeImagePath(backgroundImage);
+  const mobileBg = normalizeImagePath(backgroundImageMobile ?? backgroundImage);
 
   return (
-    <section className="relative h-200 md:h-190 flex items-center justify-center overflow-hidden">
-
-      <div
-        className="absolute inset-0 md:hidden"
-        style={{
-          backgroundImage: `url('${mobileBg}')`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-        aria-hidden
+    <section className="relative min-h-[680px] sm:min-h-[740px] lg:min-h-[780px] flex flex-col justify-end overflow-hidden bg-[#152942]">
+      <Image
+        src={mobileBg}
+        alt="Birla Institute of Technology Mesra main building with ICCoSD-2026, BIT Mesra, and IEEE emblems"
+        fill
+        loading="eager"
+        fetchPriority="high"
+        sizes="100vw"
+        className="object-cover object-top md:hidden select-none pointer-events-none"
+      />
+      <Image
+        src={desktopBg}
+        alt="Birla Institute of Technology Mesra main building with ICCoSD-2026, BIT Mesra, and IEEE emblems"
+        fill
+        loading="eager"
+        fetchPriority="high"
+        sizes="100vw"
+        className="hidden md:block object-cover object-top select-none pointer-events-none"
       />
 
+      {/* Keep top clear for baked-in institutional emblems; subtle dark-blue lower scrim */}
       <div
-        className="absolute inset-0 hidden md:block"
-        style={{
-          backgroundImage: `url('${backgroundImage}')`,
-          backgroundSize: "1536px auto",
-          backgroundRepeat: "no-repeat",
-          backgroundPosition: "center",
-        }}
-        aria-hidden
+        className="absolute inset-0 bg-linear-to-b from-transparent via-[#0A2240]/18 via-[44%] to-[#081A33]/72 pointer-events-none"
+        aria-hidden="true"
       />
-      <div className="relative z-10 text-center px-4 max-w-5xl mx-auto">
-        {title && (
-          <h1 className="text-4xl md:text-5xl font-extrabold leading-tight text-balance drop-shadow-md mb-4">
-            {title}
-          </h1>
-        )}
-        {heroTagline && (
-          <div className="inline-block px-6 py-2 bg-yellow-500 text-white text-xl font-bold rounded-full">
-            {heroTagline}
-          </div>
-        )}
-        {subtitle && (
-          <p className="text-xl md:text-2xl font-bold drop-shadow-md text-balance my-4 whitespace-pre-line">
-            {subtitle}
-          </p>
-        )}
-        {organizedBy && (
-          <p className="text-lg md:text-xl font-semibold drop-shadow-lg mb-6 whitespace-pre-line">
-            Organized by {organizedBy}
-          </p>
-        )}
-        {ctaText && <CTAButton href={ctaLink}>{ctaText}</CTAButton>}
+
+      <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-44 sm:pt-52 lg:pt-60 pb-10 sm:pb-14">
+        <div className="hero-reveal rounded-xl border border-[#8AB4E8]/30 bg-[#0B2545]/68 backdrop-blur-[2px] px-6 py-8 sm:px-10 sm:py-10 text-center shadow-[0_24px_60px_-14px_rgba(6,18,38,0.58)]">
+          {heroTagline ? (
+            <div className="inline-flex items-center rounded-full border border-brass-light/55 bg-[#081C36]/60 px-4 py-1.5 text-sm sm:text-base font-medium text-[#F5D99B] mb-5">
+              {heroTagline}
+            </div>
+          ) : null}
+
+          {title ? (
+            <h1 className="font-serif text-3xl sm:text-4xl lg:text-[2.85rem] font-semibold leading-[1.14] tracking-[-0.015em] text-white max-w-4xl mx-auto [text-shadow:0_2px_14px_rgba(9,18,31,0.75)]">
+              {title}
+            </h1>
+          ) : null}
+
+          {subtitle ? (
+            <p className="mt-4 text-base sm:text-lg lg:text-xl font-medium text-white tabular-nums whitespace-pre-line leading-snug [text-shadow:0_1px_10px_rgba(9,18,31,0.75)]">
+              {subtitle}
+            </p>
+          ) : null}
+
+          <div
+            className="mx-auto my-5 h-px w-20 bg-linear-to-r from-transparent via-brass-light/70 to-transparent"
+            aria-hidden="true"
+          />
+
+          {organizedBy ? (
+            <p className="text-sm sm:text-base text-white/95 whitespace-pre-line leading-relaxed max-w-2xl mx-auto mb-7 [text-shadow:0_1px_10px_rgba(9,18,31,0.75)]">
+              Organized by {organizedBy}
+            </p>
+          ) : null}
+
+          {ctaText ? (
+            <CTAButton href={ctaLink} variant="hero">
+              {ctaText}
+            </CTAButton>
+          ) : null}
+        </div>
       </div>
+
+      <div
+        className="relative z-10 h-0.75 w-full bg-linear-to-r from-ink via-brass-light to-crimson"
+        aria-hidden="true"
+      />
     </section>
   );
 }
