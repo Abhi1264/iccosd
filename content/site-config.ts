@@ -193,6 +193,7 @@ At least one author of each accepted paper must register to present. Participati
         links: [
           { label: "About", href: "/about" },
           { label: "Call for Papers", href: "/call-for-papers" },
+          { label: "Accepted Papers", href: "/accepted-papers" },
           { label: "Registration", href: "/registration" },
         ],
       },
@@ -1082,5 +1083,948 @@ For any other queries not covered above, please don't hesitate to contact us at 
         ],
       },
     },
+  },
+  // Accepted Papers page
+  acceptedPapers: {
+    title: "Accepted Papers | ICCoSD-26",
+    description:
+      "List of accepted research papers for ICCoSD-26 across all four technical tracks.",
+    heroTitle: "Accepted Papers",
+    heroSubtitle: "List of Accepted Papers for ICCoSD-2026",
+    heroImage: "/hero-conference.png",
+    heroImageUrlMobile: "/hero-conference-mobile.png",
+    summaryTitle: "Accepted Papers Overview",
+    summaryBody:
+      "Congratulations to all authors whose papers have been accepted for presentation at ICCoSD-2026. A total of 62 papers have been accepted across four technical tracks.",
+    tableHeaders: ["S. No.", "Paper ID", "Title", "Author", "Email ID"],
+    tracks: [
+      {
+        id: "vlsi-embedded-systems",
+        name: "VLSI & Embedded Systems",
+        papers: [
+          {
+            serialNumber: 1,
+            paperId: "2",
+            title:
+              "Design of a Smart Barcode-Based Inventory System for Electrical Stores",
+            authors: [
+              "Kondapalli Sree",
+              "M. Devika Rani",
+              "Thati Kavya",
+              "Kdivya Tulasi",
+            ],
+            emails: [
+              "barcodeproject26@gmail.com",
+              "devikamothukuri@pvpsiddhartha.ac.in",
+              "thatikavya01@gmail.com",
+              "kdivya.ck@gmail.com",
+            ],
+          },
+          {
+            serialNumber: 2,
+            paperId: "231",
+            title:
+              "Gate-Connected Field Plate Length Optimization in Al0.3Ga0.7N/GaN HEMTs: Breakdown, RF, and Electrothermal Trade-offs for MMIC Applications",
+            authors: [
+              "Sayan Mandal",
+              "Anant Kumar Kushwaha",
+              "Satya Prakash",
+              "Anjali Kumari",
+              "Shagufta Parveen Asif Akhtar",
+              "Santashraya Prasad",
+              "Aminul Islam",
+            ],
+            emails: [
+              "btech10280.23@bitmesra.ac.in",
+              "phdec10051.24@bitmesra.ac.in",
+              "btech60166.23@bitmesra.ac.in",
+              "anjaali.kumari11@gmail.com",
+              "phdec10051.22@bitmesra.ac.in",
+              "s.prashad@bitmesra.ac.in",
+              "aminulislam@bitmesra.ac.in",
+            ],
+          },
+          {
+            serialNumber: 3,
+            paperId: "232",
+            title:
+              "Electro-Thermal Performance Investigation of Field-Plated AlGaN/GaN HEMT on Diamond Substrate for High Power RF Applications",
+            authors: [
+              "Sayan Mandal",
+              "Anant Kumar Kushwaha",
+              "Satya Prakash",
+              "Anjali Kumari",
+              "Shagufta Parveen Asif Akhtar",
+              "Santashraya Prasad",
+              "Aminul Islam",
+            ],
+            emails: [
+              "btech10280.23@bitmesra.ac.in",
+              "phdec10051.24@bitmesra.ac.in",
+              "btech60166.23@bitmesra.ac.in",
+              "anjaali.kumari11@gmail.com",
+              "phdec10051.22@bitmesra.ac.in",
+              "s.prashad@bitmesra.ac.in",
+              "aminulislam@bitmesra.ac.in",
+            ],
+          },
+          {
+            serialNumber: 4,
+            paperId: "235",
+            title:
+              "Electrothermal Analysis in Al0.30Ga0.70N/GaN HEMT on 4H-SiC: Impact of Field-Plate and Gate Length",
+            authors: [
+              "Satya Prakash",
+              "Anant Kumar Kushwaha",
+              "Sayan Mandal",
+              "Anjali Kumari",
+              "Shagufta Parveen Asif Akhtar",
+              "Santashraya Prasad",
+              "Aminul Islam",
+            ],
+            emails: [
+              "btech60166.23@bitmesra.ac.in",
+              "phdec10051.24@bitmesra.ac.in",
+              "btech10280.23@bitmesra.ac.in",
+              "anjaali.kumari11@gmail.com",
+              "phdec10051.22@bitmesra.ac.in",
+              "s.prashad@bitmesra.ac.in",
+              "aminulislam@bitmesra.ac.in",
+            ],
+          },
+          {
+            serialNumber: 5,
+            paperId: "253",
+            title:
+              "First Principle Atomistic Modelling of Co2ScSb/ScN/Co2ScSb based Magnetic Tunnel Junction",
+            authors: [
+              "Shagufta Parveen Asif Akhtar",
+              "Manana Samanta",
+              "Rajdeep Kumar",
+              "Anant Kumar Kushwaha",
+              "Md. Waseem Akram",
+              "Aminul Islam",
+            ],
+            emails: [
+              "akhtarshagufta@gmail.com",
+              "btech10278.24@bitmesra.ac.in",
+              "btech10275.24@bitmesra.ac.in",
+              "phdec10051.24@bitmesra.ac.in",
+              "makram1@jmi.ac.in",
+              "aminulislam@bitmesra.ac.in",
+            ],
+          },
+          {
+            serialNumber: 6,
+            paperId: "254",
+            title: "Nanoscale CMOS Memory Design and Reliability Analysis",
+            authors: [
+              "Sweta Kumari",
+              "Suman Kumari",
+              "Nidhi Sinha",
+              "Divya Kumari",
+            ],
+            emails: [
+              "sweta.kumari@bitmesra.ac.in",
+              "sumantiwari9102@gmail.com",
+              "nidhisinha040904@gmail.com",
+              "divya.royy20@gmail.com",
+            ],
+          },
+          {
+            serialNumber: 7,
+            paperId: "305",
+            title:
+              "Transistor-Level Optimization of a 45 nm FinFET D Flip-Flop for High-Speed Low-Power Applications",
+            authors: ["Poola Subbarayudu"],
+            emails: ["psubbarayudu472@gmail.com"],
+          },
+          {
+            serialNumber: 8,
+            paperId: "306",
+            title:
+              "Thermally Enhanced Ultra-Wide Bandgap AlN/AlGaN/AlN-on-Diamond HEMTs Incorporating Field Plate Structure for Next-Generation High-Power Applications",
+            authors: ["Anant Kushwaha", "Santashraya Prasad"],
+            emails: ["phdec10051.24@bitmesra.ac.in", "s.prashad@bitmesra.ac.in"],
+          },
+          {
+            serialNumber: 9,
+            paperId: "307",
+            title:
+              "Enhancement of the Reliability of the Device on a 4H-SiC Substrate of AlN/GaN/AlN HEMT",
+            authors: [
+              "Udeshya Sharan",
+              "Anant Kumar Kushwaha",
+              "Santashraya Prasad",
+            ],
+            emails: [
+              "mtec10002.25@bitmesra.ac.in",
+              "phdec10051.24@bitmesra.ac.in",
+              "s.prashad@bitmesra.ac.in",
+            ],
+          },
+          {
+            serialNumber: 10,
+            paperId: "308",
+            title:
+              "Adaptive Genetic Algorithm Optimized Hybrid FIR Filter for Reliable ECG Signal Conditioning in Wearable Biosensor Application",
+            authors: ["Punam Toppo", "Dr. Sonal"],
+            emails: ["er.punam1907@gmail.com", "sonal@bitmesra.ac.in"],
+          },
+        ],
+      },
+      {
+        id: "next-generation-communication-systems",
+        name: "Next Generation Communication Systems",
+        papers: [
+          {
+            serialNumber: 1,
+            paperId: "122",
+            title:
+              "Robust Indoor Localization Using WiFi RSSI Fingerprinting under Missing Access Point and Noise Impairments",
+            authors: ["Gowtham Ankolu", "Dr. Sumit Chakravarty"],
+            emails: ["ankolu.gowtham@gmail.com", "schakra2@kennesaw.edu"],
+          },
+          {
+            serialNumber: 2,
+            paperId: "139",
+            title:
+              "Wideband Microwave Signal Generation Based On Optical External Modulation and Fabry–Perot Resonance Filtering",
+            authors: [
+              "Thayaba Nausheen A",
+              "Kajal Shiv Raj Meena",
+              "Kirti Gangadhar Yalagi",
+              "Mandeep Singh",
+            ],
+            emails: [
+              "thayabanausheena@gmail.com",
+              "kajal.ucl22@gmail.com",
+              "kirtigy.252cn023@nitk.edu.in",
+              "mandeep.singh@nitk.edu.in",
+            ],
+          },
+          {
+            serialNumber: 3,
+            paperId: "150",
+            title:
+              "The Industrial Black Box: A Lightweight Blockchain System for Securing Low-Power IIoT Devices",
+            authors: [
+              "Priya Ponnuswamy",
+              "Pavan Kumar",
+              "Sivaranjani A",
+              "Devipriya A",
+            ],
+            emails: [
+              "p.priya@vit.ac.in",
+              "Pindiprolu.phani2023@vitstudent.ac.in",
+              "sivarajani.a@vit.ac.in",
+              "devipriya.a@vit.ac.in",
+            ],
+          },
+          {
+            serialNumber: 4,
+            paperId: "152",
+            title:
+              "Performance Analysis of Wireless Sensor Networks with Estimated CSI and Hardware Distortion in the Presence of Interference",
+            authors: ["Sanskar Singh", "Afaque Azam"],
+            emails: ["work.sanskarsingh13@gmail.com", "mailtohim365@gmail.com"],
+          },
+          {
+            serialNumber: 5,
+            paperId: "158",
+            title:
+              "A Controlled Retrieval-Augmented Framework for Reducing Hallucination in Website-Trained Conversational Agents",
+            authors: [
+              "Devesh Nhalade",
+              "Puja Cholke",
+              "Harshal Marathe",
+              "Vedant Mehar",
+              "Aum Mishra",
+              "Mayur Chikhale",
+            ],
+            emails: [
+              "devesh.nhalade24@vit.edu",
+              "puja.cholke@vit.edu",
+              "harshal.marathe24@vit.edu",
+              "vedant.mehar24@vit.edu",
+              "aum.mishra24@vit.edu",
+              "mayur.chikhale24@vit.edu",
+            ],
+          },
+          {
+            serialNumber: 6,
+            paperId: "177",
+            title:
+              "Hybridized Machine Learning Framework for Cardiac Prediction in Internet of Healthcare Things",
+            authors: [
+              "Ramakanta Behera",
+              "Tusharkanta Samal",
+              "Nayan Ranjan Samal",
+              "Dr. Satyabrat Sahoo",
+            ],
+            emails: [
+              "ramakanta77@gmail.com",
+              "samaltushar1@gmail.com",
+              "dr.nsamal@driems.ac.in",
+              "satyabratsahoovssut@gmail.com",
+            ],
+          },
+          {
+            serialNumber: 7,
+            paperId: "298",
+            title:
+              "Post-quantum Lattice-based Cryptographic Primitives Natively Implemented in Swift Runtime",
+            authors: ["Gitanjali Gupta", "Vijay Kumar", "Abhishek Kumar"],
+            emails: [
+              "gitagupta32@gmail.com",
+              "vijay.garg@lpu.co.in",
+              "abhishek28mca@gmail.com",
+            ],
+          },
+          {
+            serialNumber: 8,
+            paperId: "304",
+            title:
+              "Robust Trajectory Tracking of a 2-DOF Gimbal System for Antenna Pointing Using Model Predictive Control",
+            authors: ["Brajesh Kumar", "Subrat Kumar Swain"],
+            emails: ["brajesh_1821ee02@iitp.ac.in", "skswain@manit.ac.in"],
+          },
+          {
+            serialNumber: 9,
+            paperId: "354",
+            title:
+              "PhishGuard: A Regularized and Explainable Decision-Tree Framework for Phishing URL Detection with LLM-Generated Natural-Language Warnings",
+            authors: [
+              "Krithish Ravindra Suvarna",
+              "Ramesh Chandra Poonia",
+              "Vandana Mehndiratta",
+            ],
+            emails: [
+              "suvarnakrithish24@gmail.com",
+              "rameshchandra.poonia@christuniversity.in",
+              "vandana.mehndiratta@christuniversity.in",
+            ],
+          },
+          {
+            serialNumber: 10,
+            paperId: "358",
+            title:
+              "Real-Time Ambient Environment Adaptation Through Multi-Modal Sensor Fusion and Mood Classification",
+            authors: [
+              "Harshith B",
+              "Hariprasad T",
+              "Sivaranjani A",
+              "Priya Ponnuswamy",
+            ],
+            emails: [
+              "harshith.b2023@vitstudent.ac.in",
+              "hariprasad.t2023@vitstudent.ac.in",
+              "Sivaranjani.A@vit.ac.in",
+              "p.priya@vit.ac.in",
+            ],
+          },
+          {
+            serialNumber: 11,
+            paperId: "387",
+            title:
+              "A Two-Phase Ensemble Deep Learning Architecture for Telecommunication Customer Churn Prediction",
+            authors: [
+              "Rounak Agrawal",
+              "Rudra Prasad Sahu",
+              "Sahil Kumar Lenka",
+              "Sunit Kumar Pradhan",
+              "Arnapurna Panda",
+            ],
+            emails: [
+              "rounakagrawal335@gmail.com",
+              "sahurudraprasad18iter@gmail.com",
+              "sahilkumarlenka06@gmail.com",
+              "sunitpradhan89@gmail.com",
+              "arnapurnapanda@soa.ac.in",
+            ],
+          },
+          {
+            serialNumber: 12,
+            paperId: "410",
+            title:
+              "Explainable AI-Enabled Big Data Analytics for Early Prediction of Chronic Diseases Using Multimodal Healthcare Records",
+            authors: ["Roopasree A"],
+            emails: ["roopaece91@gmail.com"],
+          },
+          {
+            serialNumber: 13,
+            paperId: "399",
+            title:
+              "A Multiprocessing and Multithreading Framework for Real-Time FPGA Receiver Monitoring and Data Recording",
+            authors: [
+              "Tanvi Bhadauria",
+              "Vineet Kumar",
+              "Jyoti Mansukhani",
+              "K. Kamini Maheswari",
+            ],
+            emails: [
+              "tanvibhadauria2511@gmail.com",
+              "soni.vineet0248@gov.in",
+              "mjyothi.drdl@gov.in",
+              "kkmaheswari.drdl@gov.in",
+            ],
+          },
+        ],
+      },
+      {
+        id: "sensors-and-devices",
+        name: "Sensors and Devices",
+        papers: [
+          {
+            serialNumber: 1,
+            paperId: "125",
+            title:
+              "Fringing-Field Capacitive Impedance Sensing for Rapid Seed Viability Assessment",
+            authors: ["Anamika Lata", "Brajesh Kumar", "Praveen Maurya"],
+            emails: [
+              "anamikalata20@gmail.com",
+              "brajesh.nitrkl@gmail.com",
+              "praveenec1077@gmail.com",
+            ],
+          },
+          {
+            serialNumber: 2,
+            paperId: "132",
+            title:
+              "IoT-Based Smart Traffic Controller for Hilly Blind Curves",
+            authors: [
+              "Krosuri Lakshmi Revathi",
+              "Krishna Puppala",
+              "Sunkara Jnanesh",
+              "Chilukuri Subhash",
+            ],
+            emails: [
+              "lakshmirevathi@vrsiddhartha.ac.in",
+              "kartikeyapuppala@gmail.com",
+              "jnanesh.sunkara@gmail.com",
+              "subhashbrahmajich1@gmail.com",
+            ],
+          },
+          {
+            serialNumber: 3,
+            paperId: "145",
+            title:
+              "AI-Driven IoT Smart Learning Framework for Enhancing Engineering Education and Skill Development",
+            authors: [
+              "Shrikant Upadhyay",
+              "N. Indumathi",
+              "V. Radhika Devi",
+              "Partha Paul",
+              "Binod Kumar",
+              "Malekadi Vishwanath Reddy",
+              "Aditi Upadhyay",
+            ],
+            emails: [
+              "shrikant.upadhay@mlrit.ac.in",
+              "induarivu27@gmail.com",
+              "headiqac@mlrinstitutions.ac.in",
+              "ppaul@bitmesra.ac.in",
+              "bit.binod15@gmail.com",
+              "23r21a04g4@mlrit.ac.in",
+              "sweetcadit@gmail.com",
+            ],
+          },
+          {
+            serialNumber: 4,
+            paperId: "236",
+            title:
+              "Adaptive MAC Performance Analysis in Dense Wireless Networks (corrected submission)",
+            authors: ["Fatima Pathan", "Anna Marie", "Sumit Chakravarty"],
+            emails: [
+              "fatima.khan8030@gmail.com",
+              "ajame139@students.kennesaw.edu",
+              "schakra2@kennesaw.edu",
+            ],
+          },
+          {
+            serialNumber: 5,
+            paperId: "242",
+            title:
+              "Full-Wave Rectifier with Booster Circuit Design for Piezoelectric Energy Harvesting in Underground Mine Safety Applications",
+            authors: ["Richa Mishra"],
+            emails: ["richa@bitmesra.ac.in"],
+          },
+          {
+            serialNumber: 6,
+            paperId: "247",
+            title:
+              "An Extensive Review of Federated Learning for Future-Oriented Smart Agriculture: Architectures, Applications, Challenges, and Future Directions",
+            authors: [
+              "Binod Kumar",
+              "Sanjay Mahto",
+              "Kumar Amrendra",
+              "Partha Paul",
+            ],
+            emails: [
+              "bit.binod15@gmail.com",
+              "research.sanjaykumarmahto@gmail.com",
+              "anshu.amrendra@gmail.com",
+              "ppaul@bitmesra.ac.in",
+            ],
+          },
+          {
+            serialNumber: 7,
+            paperId: "249",
+            title:
+              "Load Monitoring and Automatic Power Factor Correction System for Smart Grid Applications",
+            authors: ["Buvanesan K"],
+            emails: ["buvanesan890@gmail.com"],
+          },
+          {
+            serialNumber: 8,
+            paperId: "259",
+            title:
+              "Development of a Wireless Multi-Relay Communication System for Coal Mine Safety Application",
+            authors: ["Richa Mishra"],
+            emails: ["richa@bitmesra.ac.in"],
+          },
+          {
+            serialNumber: 9,
+            paperId: "269",
+            title:
+              "TCAD-Based Investigation of GaN HEMTs for High-Efficiency Class-D Power Amplifier Applications",
+            authors: [
+              "Srishti Kumari",
+              "Khushi",
+              "Aniruddha Dey",
+              "Payal Bhardwaj",
+              "Mahendra Kumar Das",
+            ],
+            emails: [
+              "btech60002.24@bitmesra.ac.in",
+              "btech60009.24@bitmesra.ac.in",
+              "btech600115.24@bitmesra.ac.in",
+              "payalbhardwaj@bitmesra.ac.in",
+              "mahe@bitmesra.ac.in",
+            ],
+          },
+          {
+            serialNumber: 10,
+            paperId: "271",
+            title:
+              "Sensing and Optimization of Energy-Carbon Equivalent Factors for Industrial Park",
+            authors: ["Chandrasekar Perumal"],
+            emails: ["drchandrasekar@veltech.edu.in"],
+          },
+          {
+            serialNumber: 11,
+            paperId: "272",
+            title:
+              "Temporal Dynamics of Air Quality in Ludhiana, India: Integrating Remote Sensing, GIS, and Residue Burning Analysis",
+            authors: ["Kusum Lata", "Daulat Ram", "Mohit Arora"],
+            emails: [
+              "verma.kusum91@gmail.com",
+              "daulat.e13701@cumail.in",
+              "mohitarora.prsc@gmail.com",
+            ],
+          },
+          {
+            serialNumber: 12,
+            paperId: "310",
+            title:
+              "First-Principles Investigation of a Biaxial Strain-Sensitive Fe/hBN/Fe Magnetic Tunnel Junction toward Healthcare Strain Sensor Applications",
+            authors: [
+              "Shagufta Parveen Asif Akhtar",
+              "Santashraya Prasad",
+              "Aminul Islam",
+            ],
+            emails: [
+              "akhtarshagufta@gmail.com",
+              "s.prashad@bitmesra.ac.in",
+              "aminulislam@bitmesra.ac.in",
+            ],
+          },
+          {
+            serialNumber: 13,
+            paperId: "330",
+            title:
+              "Theoretical Analysis of Graphene-Based Terahertz Photodetectors via Plasmonic, Photo-Thermoelectric, and Advanced Kubo Transport Mechanisms",
+            authors: [
+              "Yash Siriah",
+              "Kanak Bajaj",
+              "Anjali Kumari",
+              "Rajesh Kumar Lal",
+              "Mahendra Kumar Das",
+            ],
+            emails: [
+              "btech60154.23@bitmesra.ac.in",
+              "btech60151.23@bitmesra.ac.in",
+              "btech60149.23@bitmesra.ac.in",
+              "rklal@bitmesra.ac.in",
+              "mahe@bitmesra.ac.in",
+            ],
+          },
+          {
+            serialNumber: 14,
+            paperId: "391",
+            title:
+              "A Mechanically Coupled Annular Support Beam MEMS Touch Mode Capacitive Pressure Sensor with Accurate Low-Pressure Measurement with Circular Silicon Diaphragm Structure",
+            authors: ["Shabana S", "Sumit Jindal"],
+            emails: ["shabana.s2025@vitstudent.ac.in", "sumit.jindal@vit.ac.in"],
+          },
+          {
+            serialNumber: 15,
+            paperId: "229",
+            title:
+              "Development of a Smart and Scalable IoT Architecture using ESP32 and LoRa for Remote Health Surveillance and Cloud-Enabled Data Management",
+            authors: [
+              "Sudhakar Ajmera",
+              "Mudavath Raju Naik",
+              "Sangeetha Kumari",
+              "Maddoori Vijay Bharath",
+              "Macha Sandhya Rani",
+            ],
+            emails: [
+              "ajmera.sudhakar@gmail.com",
+              "rajunaik@mlrinstitutions.ac.in",
+              "kumarisangeetha789@gmail.com",
+              "vijaybharathmaddoori@gmail.com",
+              "sandhyaranimacha2193@gmail.com",
+            ],
+          },
+          {
+            serialNumber: 16,
+            paperId: "123",
+            title:
+              "Digital Twin-Based Functional Safety Evaluation of LifeLink: A Multi-Sensor AI Assisted Vehicle Emergency Response System",
+            authors: [
+              "Aryan Jumde",
+              "Dr. Sharvari Deshmukh",
+              "Tintu Philip",
+              "Samiha Khan",
+              "Ashwini Agashe",
+            ],
+            emails: [
+              "jumdearyan7@gmail.com",
+              "deshmukhsc_1@rknec.edu",
+              "philipte@rknec.edu",
+              "khansm@rknec.edu",
+              "agashear@rknec.edu",
+            ],
+          },
+        ],
+      },
+      {
+        id: "signal-image-processing",
+        name: "Signal & Image Processing",
+        papers: [
+          {
+            serialNumber: 1,
+            paperId: "144",
+            title:
+              "Permutation Driven Reversible Image Watermarking Using a Multi-Cover Averaging Strategy",
+            authors: [
+              "Ande Bharghav",
+              "Dola Sundeep",
+              "Ramakrishna Vadlamudi",
+            ],
+            emails: [
+              "bhargav.chanti@gmail.com",
+              "sundeepdola@gmail.com",
+              "ramavsd@gmail.com",
+            ],
+          },
+          {
+            serialNumber: 2,
+            paperId: "148",
+            title:
+              "Multi-Level Medical Image Encryption Using Chaotic Systems for Telemedicine Purposes",
+            authors: ["Pallavi Bharti"],
+            emails: ["pallavismit2013@gmail.com"],
+          },
+          {
+            serialNumber: 3,
+            paperId: "213",
+            title:
+              "Intelligent Cybersecurity for the Internet of Things: An AI-Based Adaptive Model and Landscape Analysis",
+            authors: ["Hareshwar Prasad"],
+            emails: ["hprasad@bitmesra.ac.in"],
+          },
+          {
+            serialNumber: 4,
+            paperId: "218",
+            title:
+              "EEG Source Localization using MUSIC and Weighted Peak Fusion Algorithm",
+            authors: ["Geetha P", "Satyasai Jagannath Nanda"],
+            emails: ["geethap@bitmesra.ac.in", "sjnanda.ece@mnit.ac.in"],
+          },
+          {
+            serialNumber: 5,
+            paperId: "239",
+            title:
+              "Prediction of Vehicle Detection and Traffic Sign Optimization for Real-Time Traffic Monitoring Using Deep Learning",
+            authors: [
+              "Kummari Thirumala Raju",
+              "Areddy VishnuVardhan Reddy",
+              "ACK Sathish",
+              "Kiran Kumar Raju",
+              "Saifullah Saifullah",
+              "Vikram Singh",
+            ],
+            emails: [
+              "2300031248@kluniversity.in",
+              "2300032846@kluniversity.in",
+              "2300060031@kluniversity.in",
+              "2300060004@kluniversity.in",
+              "2300060015@kluniversity.in",
+              "vikramsingh@kluniversity.in",
+            ],
+          },
+          {
+            serialNumber: 6,
+            paperId: "244",
+            title:
+              "An Empirical Evaluation of LSTM Models for NBA Player Scoring Prediction",
+            authors: [
+              "Dabbara Prashanth",
+              "Arvind Kumar",
+              "Mishri Bhavsar",
+              "Mallikarjun Aralimarad",
+              "Anand H. Unibhavi",
+              "Mahesh Chandra",
+            ],
+            emails: [
+              "prashanthnaidu2003@gmail.com",
+              "arvind9835@gmail.com",
+              "23bec022@nirmauni.ac.in",
+              "mcaralimarad@gmail.com",
+              "anandhu.rampur@gmail.com",
+              "shrotriya69@gmail.com",
+            ],
+          },
+          {
+            serialNumber: 7,
+            paperId: "268",
+            title:
+              "TraffiSense: Edge-AI Based Traffic Behavior Monitoring in Unstructured Environments",
+            authors: ["Pallavi Nayak"],
+            emails: ["pallavinayak534@gmail.com"],
+          },
+          {
+            serialNumber: 8,
+            paperId: "273",
+            title: "CNN-Based Image Denoising Under Multiple Noise Conditions",
+            authors: [
+              "Prem Prakash",
+              "Gauri Shanker Gupta",
+              "Deep Shekhar Acharya",
+              "Deepak Kumar",
+              "Pankaj Mishra",
+              "Vijay Kumar Jha",
+            ],
+            emails: [
+              "pprakash@bitmesra.ac.in",
+              "gaurishankergupta@bitmesra.ac.in",
+              "dsacharya@bitmesra.ac.in",
+              "deepak.ee@mnit.ac.in",
+              "pankajmishra@bitmesra.ac.in",
+              "vkjha@bitmesra.ac.in",
+            ],
+          },
+          {
+            serialNumber: 9,
+            paperId: "287",
+            title:
+              "Hybrid Adaptive Thresholding for Odia Text Extraction From Degraded Documents",
+            authors: [
+              "Urbi Purohit",
+              "Adarsh Nayak",
+              "Priyansu Patra",
+              "Mamata P. Wagh",
+            ],
+            emails: [
+              "urbipurohit7@gmail.com",
+              "adarshnayaktkd2004@gmail.com",
+              "priyansupatra100@gmail.com",
+              "mamatacse7@gmail.com",
+            ],
+          },
+          {
+            serialNumber: 10,
+            paperId: "296",
+            title:
+              "Direct Cognitive Dataset Acquisition Using Neuromorphic Quantum Deep Learning Brain-Computer Intelligence Framework",
+            authors: [
+              "Gitanjali Gupta",
+              "Sumanshu Jindal",
+              "Abhishek Kumar",
+              "Vijay Garg",
+            ],
+            emails: [
+              "gitagupta32@gmail.com",
+              "sumanshujindal01@gmail.com",
+              "abhishek28mca@gmail.com",
+              "vijay.garg@lpu.co.in",
+            ],
+          },
+          {
+            serialNumber: 11,
+            paperId: "303",
+            title:
+              "Fractional-Order PID Control of a 2-DOF Gimbal System for Imaging Payload Stabilization",
+            authors: [
+              "Subham Kumar",
+              "Tanish Samir",
+              "Brajesh Kumar",
+              "Sudhansu Kumar Mishra",
+              "Prateem Pan",
+              "Vikash Kumar Gupta",
+            ],
+            emails: [
+              "mishrasubham0026@gmail.com",
+              "tanishsamir81835@gmail.com",
+              "brajesh_1821ee02@iitp.ac.in",
+              "sudhansumishra@bitmesra.ac.in",
+              "prateempan@bitmesra.ac.in",
+              "vikashkg@niamt.ac.in",
+            ],
+          },
+          {
+            serialNumber: 12,
+            paperId: "311",
+            title:
+              "Advanced Driver Assistance Systems using Embedded Vision and Sensor Fusion for Low-Cost Vehicle",
+            authors: [
+              "Sutapa Mondal",
+              "Monoswini Dey",
+              "Aditya Pandey",
+              "Ritesh Kumar Upadhyay",
+              "Neela Chattoraj",
+              "Richa Mishra",
+            ],
+            emails: [
+              "smondal@bitmesra.ac.in",
+              "deymonoswini@gmail.com",
+              "aditya.pandey11d@gmail.com",
+              "ritesh.upadhyay@bitmesra.ac.in",
+              "nchattoraj@bitmesra.ac.in",
+              "richa@bitmesra.ac.in",
+            ],
+          },
+          {
+            serialNumber: 13,
+            paperId: "323",
+            title:
+              "Lightweight CNN Model for Animal Identification Using Edge Device",
+            authors: ["Smrutipragya Panda"],
+            emails: ["phdec10051.25@bitmesra.ac.in"],
+          },
+          {
+            serialNumber: 14,
+            paperId: "328",
+            title:
+              "Interpretable Brain Tumor Segmentation Using a 2D U-Net and Gradient-Based Explainability",
+            authors: ["Bhola Mahto", "Manish Kumar Pandey"],
+            emails: [
+              "bholamahto3532@gmail.com",
+              "manishkpandey@bitmesra.ac.in",
+            ],
+          },
+          {
+            serialNumber: 15,
+            paperId: "349",
+            title:
+              "Deep Learning Based Enhancement of Chest X-Ray Images: A U-Net Approach with Synthetic Degradation Training",
+            authors: ["Sanchita Kiran"],
+            emails: ["sanchitakiran08@gmail.com"],
+          },
+          {
+            serialNumber: 16,
+            paperId: "350",
+            title:
+              "Enhanced Edge Intelligence-Based Vein Detection for Phlebotomy",
+            authors: ["Harsh Ranjan", "Richa Verma"],
+            emails: ["ied10008.21@bitmesra.ac.in", "rv7392@srmist.edu.in"],
+          },
+          {
+            serialNumber: 17,
+            paperId: "352",
+            title:
+              "A Novel Computational Algorithmic Approach for Much Faster, Reliable and Cost-Effective Neurological Disease Prediction",
+            authors: ["Abhisek Acharya"],
+            emails: ["Abhisekacharya17@gmail.com"],
+          },
+          {
+            serialNumber: 18,
+            paperId: "356",
+            title:
+              "Hybrid Feature-Based Gradient Boosting Network for Automated White Blood Cell Classification",
+            authors: ["Dabbara Prashanth", "Arvind Kumar", "Mahesh Chandra"],
+            emails: [
+              "prashanthnaidu2003@gmail.com",
+              "arvind9835@gmail.com",
+              "shrotriya69@gmail.com",
+            ],
+          },
+          {
+            serialNumber: 19,
+            paperId: "415",
+            title:
+              "ML-Based Risk Stratification for Cardiovascular Diseases Using Logistic Regression",
+            authors: [
+              "Vasu Watts",
+              "Nikhil",
+              "Shishank",
+              "Kusum Lata",
+              "Ayush Negi",
+            ],
+            emails: [
+              "vwatts.archive@gmail.com",
+              "nikhil965890@gmail.com",
+              "shishankvashisth484@gmail.com",
+              "verma.kusum91@gmail.com",
+              "ayushnegi05885@gmail.com",
+            ],
+          },
+          {
+            serialNumber: 20,
+            paperId: "417",
+            title:
+              "A Multi-Pooling BioClinicalBERT Framework with Logistic Regression for Robust Medical Dialogue Act Classification",
+            authors: ["Hema G", "Soubraylu Sivakumar"],
+            emails: ["hc3425@srmist.edu.in", "sivas.postbox@gmail.com"],
+          },
+          {
+            serialNumber: 21,
+            paperId: "418",
+            title:
+              "Design of Regional Graph Mamba Models for Scribble-based Cardiac Image Segmentation",
+            authors: [
+              "Mohammad Jazbi",
+              "Rajesh Kumar Swain",
+              "Mohit Sharma",
+              "Satyasai Jagannath Nanda",
+            ],
+            emails: [
+              "mohammadjazbi007@gmail.com",
+              "rajeshkumarswain1976@gmail.com",
+              "2024rec9074@mnit.ac.in",
+              "sjnanda.ece@mnit.ac.in",
+            ],
+          },
+          {
+            serialNumber: 22,
+            paperId: "130",
+            title:
+              "Amodal Weed Segmentation Using Synthetic Occlusion and Swin Transformer Networks",
+            authors: ["Khadija Kaeed Zoher", "Vaibhav Dhore"],
+            emails: ["khadijakbhinderwala@gmail.com", "vddhore@ce.vjti.ac.in"],
+          },
+          {
+            serialNumber: 23,
+            paperId: "286",
+            title:
+              "Robust Multi-Task Stuttering Assessment Using a Hybrid CNN–LSTM Network with MFCC Features and Speech Data Augmentation",
+            authors: ["Afrin Alam"],
+            emails: ["phdcs10055.23@bitmesra.ac.in"],
+          },
+        ],
+      },
+    ],
   },
 } as const;

@@ -193,6 +193,25 @@ const SEARCH_PAGES: Array<{ href: string; label: string; text: string }> = [
     label: "Keynote Speakers",
     text: "Keynote invited talks speakers plenary",
   },
+  {
+    href: "/accepted-papers",
+    label: "Accepted Papers",
+    text: [
+      siteConfig.acceptedPapers.description,
+      siteConfig.acceptedPapers.summaryBody,
+      siteConfig.acceptedPapers.tracks
+        .map(
+          (track) =>
+            `${track.name} ${track.papers
+              .map(
+                (paper) =>
+                  `${paper.paperId} ${paper.title} ${paper.authors.join(" ")} ${paper.emails.join(" ")}`,
+              )
+              .join(" ")}`,
+        )
+        .join(" "),
+    ].join("\n"),
+  },
 ];
 
 /** Strip markdown to plain text for search. */

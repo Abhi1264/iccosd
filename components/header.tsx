@@ -56,6 +56,10 @@ const MORE_LINKS = [
 
 const EXTRA_LINKS = [
   {
+    href: "/accepted-papers",
+    label: "Accepted Papers",
+  },
+  {
     href: "/registration",
     label: "Registration",
   },
@@ -107,7 +111,7 @@ export function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="link-underline px-3 py-2 text-sm font-medium text-foreground"
+                className="link-underline whitespace-nowrap px-3 py-2 text-sm font-medium text-foreground"
               >
                 {link.label}
               </Link>
@@ -136,7 +140,7 @@ export function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="link-underline px-3 py-2 text-sm font-medium text-foreground"
+                className="link-underline whitespace-nowrap px-3 py-2 text-sm font-medium text-foreground"
               >
                 {link.label}
               </Link>
