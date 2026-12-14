@@ -984,7 +984,7 @@ For any other queries not covered above, please don't hesitate to contact us at 
         name: "Dr. Jyoti Mansukhani",
         position: "Scientist ‘G’ and Technology Director",
         affiliation: "Directorate of Range Systems, DRDL, Hyderabad",
-        imageUrl: null,
+        imageUrl: "/speakers/image9.jpeg",
       },
       {
         name: "Dr. Satyasai Jagannath Nanda",
