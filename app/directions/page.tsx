@@ -42,7 +42,6 @@ export default function Directions() {
             <p className="text-lg text-foreground/80 text-justify">{intro}</p>
           </div>
 
-
           <div className="mb-12 rounded-lg overflow-hidden border border-gray-200 shadow-lg">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d8860.198380764401!2d85.43843282694293!3d23.415091825241728!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f4fb53f0c27be7%3A0x66180c1cf3c5e704!2sBirla%20Institute%20of%20Technology%20-%20Mesra!5e0!3m2!1sen!2sin!4v1773163182875!5m2!1sen!2sin"
@@ -57,9 +56,7 @@ export default function Directions() {
             />
           </div>
 
-
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-
             <div className="p-8 rounded-lg border-l-4 border-gold-accent hover:shadow-lg transition-shadow">
               <div className="flex items-center gap-3 mb-4">
                 <Plane className="w-8 h-8 text-gold-accent" />
@@ -71,7 +68,6 @@ export default function Directions() {
                 {renderTextWithStrikethroughSegments(byAir)}
               </p>
             </div>
-
 
             <div className="p-8 rounded-lg border-l-4 border-teal-accent hover:shadow-lg transition-shadow">
               <div className="flex items-center gap-3 mb-4">
@@ -85,7 +81,6 @@ export default function Directions() {
               </p>
             </div>
 
-
             <div className="p-8 rounded-lg border-l-4 border-gold-accent hover:shadow-lg transition-shadow">
               <div className="flex items-center gap-3 mb-4">
                 <Car className="w-8 h-8 text-gold-accent" />
@@ -97,7 +92,6 @@ export default function Directions() {
                 {byRoad}
               </p>
             </div>
-
 
             <div className="p-8 rounded-lg border-l-4 border-teal-accent hover:shadow-lg transition-shadow">
               <div className="flex items-center gap-3 mb-4">
@@ -112,7 +106,6 @@ export default function Directions() {
             </div>
           </div>
 
-
           <div className="bg-gold-accent/10 border-l-4 border-gold-accent p-8 rounded-lg mb-12">
             <h3 className="text-2xl font-bold text-primary mb-4">
               {locationTitle}
@@ -121,7 +114,6 @@ export default function Directions() {
               {renderTextWithStrikethroughSegments(location)}
             </p>
           </div>
-
 
           <div className="space-y-6">
             <h3 className="text-2xl font-bold text-primary">{distanceTitle}</h3>
@@ -139,7 +131,6 @@ export default function Directions() {
               ))}
             </div>
           </div>
-
 
           <div className="mt-12 p-8 rounded-lg border-l-4 border-teal-accent">
             <h3 className="text-2xl font-bold text-primary mb-4">

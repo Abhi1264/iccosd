@@ -8,11 +8,8 @@ export function Footer() {
 
   return (
     <footer className="bg-neutral-900 text-white">
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-20">
-
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
-
           <div className="lg:col-span-2">
             <h3 className="text-xl font-bold mb-2 text-white">
               {footerData.siteName}
@@ -24,7 +21,6 @@ export function Footer() {
               {footerData.address}
             </p>
           </div>
-
 
           {footerData.footerSections.map((section) => (
             <div key={section.title}>
@@ -47,12 +43,9 @@ export function Footer() {
           ))}
         </div>
 
-
         <div className="border-t border-white/10 my-10" />
 
-
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-
           <div>
             <h4 className="text-sm font-bold mb-4 text-white uppercase tracking-wider">
               Important Dates
@@ -81,7 +74,6 @@ export function Footer() {
             </ul>
           </div>
 
-
           <div>
             <h4 className="text-sm font-bold mb-4 text-white uppercase tracking-wider">
               Contact Us
@@ -108,7 +100,6 @@ export function Footer() {
             </ul>
           </div>
 
-
           <div>
             <h4 className="text-sm font-bold mb-4 text-white uppercase tracking-wider">
               Quick Links
@@ -128,9 +119,7 @@ export function Footer() {
             </ul>
           </div>
         </div>
-
       </div>
-
 
       <div className="bg-black/20 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">

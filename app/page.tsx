@@ -45,7 +45,6 @@ export default function Home() {
 
   return (
     <main>
-
       <HeroSection
         heroTagline={heroTagline}
         title={title}
@@ -56,7 +55,6 @@ export default function Home() {
         ctaText={heroCTA}
         ctaLink={heroCTALink}
       />
-
 
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -82,7 +80,6 @@ export default function Home() {
         </div>
       </section>
 
-
       <section className="bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <TwoColumnSection
@@ -97,9 +94,7 @@ export default function Home() {
                 <p className="text-lg text-foreground/80 mb-6 leading-relaxed text-justify">
                   {aboutBody}
                 </p>
-                <CTAButton href="/about">
-                  Learn More About ICCoSD
-                </CTAButton>
+                <CTAButton href="/about">Learn More About ICCoSD</CTAButton>
               </div>
             }
             right={
@@ -122,7 +117,6 @@ export default function Home() {
         </div>
       </section>
 
-
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="text-center max-w-3xl mx-auto">
@@ -140,7 +134,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
 
       <section>
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -175,7 +168,6 @@ export default function Home() {
         </div>
       </section>
 
-
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -198,16 +190,13 @@ export default function Home() {
                     {item.title}
                   </h3>
                   <p className="text-foreground/70 mb-6">{item.description}</p>
-                  <CTAButton href={item.link}>
-                    {item.cta}
-                  </CTAButton>
+                  <CTAButton href={item.link}>{item.cta}</CTAButton>
                 </div>
               );
             })}
           </div>
         </div>
       </section>
-
 
       <section className="pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">

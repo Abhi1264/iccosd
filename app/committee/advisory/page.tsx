@@ -39,7 +39,6 @@ export default function AdvisoryCommittee() {
           </div>
 
           <div className="space-y-12">
-
             <div>
               <h2 className="text-3xl font-bold text-primary mb-8">
                 {internationalTitle}
@@ -55,7 +54,6 @@ export default function AdvisoryCommittee() {
                 ))}
               </div>
             </div>
-
 
             <div>
               <h2 className="text-3xl font-bold text-primary mb-8">

@@ -41,7 +41,9 @@ export default function Submission() {
                 <a
                   key={template.href}
                   href={template.href}
-                  target={template.href.startsWith("http") ? "_blank" : undefined}
+                  target={
+                    template.href.startsWith("http") ? "_blank" : undefined
+                  }
                   rel={
                     template.href.startsWith("http")
                       ? "noopener noreferrer"
@@ -60,7 +62,10 @@ export default function Submission() {
             <p className="text-justify">{content.cmtLead}</p>
             <p>
               {content.cmtHelp}{" "}
-              <a href={`mailto:${siteConfig.footer.email}`} className={textLinkClass}>
+              <a
+                href={`mailto:${siteConfig.footer.email}`}
+                className={textLinkClass}
+              >
                 {siteConfig.footer.email}
               </a>
             </p>

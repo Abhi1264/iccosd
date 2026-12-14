@@ -31,10 +31,8 @@ export default function About() {
         heroTagline=""
       />
 
-
       <section className="py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-
           <div className="mb-16">
             <h2 className="text-2xl md:text-3xl font-bold mb-8">
               {aboutBitMesraTitle}
@@ -62,7 +60,6 @@ export default function About() {
               </div>
             </div>
           </div>
-
 
           <div>
             <h2 className="text-2xl md:text-3xl font-bold text-gold-accent mb-8">

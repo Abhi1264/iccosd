@@ -25,7 +25,6 @@ export function HeroSection({
 
   return (
     <section className="relative h-200 md:h-190 flex items-center justify-center overflow-hidden">
-
       <div
         className="absolute inset-0 md:hidden"
         style={{

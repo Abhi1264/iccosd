@@ -78,7 +78,9 @@ export default function AcceptedPapers() {
                             key={header}
                             scope="col"
                             className={`border-b border-gray-300 px-4 py-3 font-bold ${
-                              idx < 2 ? "text-center whitespace-nowrap" : "text-left"
+                              idx < 2
+                                ? "text-center whitespace-nowrap"
+                                : "text-left"
                             }`}
                           >
                             {header}

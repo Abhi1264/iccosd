@@ -65,11 +65,13 @@
   transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.link-underline:hover::after {
+.link-underline:hover::after,
+.link-underline-active::after {
   width: 100%;
 }
 
-.link-underline:hover {
+.link-underline:hover,
+.link-underline-active {
   color: #d4a574;
 }
 

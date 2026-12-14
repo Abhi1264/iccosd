@@ -65,9 +65,7 @@ export default function AbstractProceedings() {
                 {downloadSection}
               </p>
               <div className="space-y-4">
-                <CTAButton href="#">
-                  {downloadButtonText}
-                </CTAButton>
+                <CTAButton href="#">{downloadButtonText}</CTAButton>
                 <p className="text-sm text-foreground/70">{downloadHelpText}</p>
               </div>
             </div>

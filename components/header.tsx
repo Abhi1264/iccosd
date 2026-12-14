@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { Menu, X, ChevronDown, Search } from "lucide-react";
 import { SearchModal } from "@/components/search-modal";
@@ -10,7 +11,6 @@ import { IntentLink } from "@/components/intent-link";
 const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
-  { href: "/call-for-papers", label: "Call for Papers" },
 ];
 
 const COMMITTEES_LINKS = [
@@ -31,11 +31,40 @@ const COMMITTEES_LINKS = [
   },
 ];
 
+const EXTRA_LINKS = [
+  {
+    href: "/programme-schedule",
+    label: "Programme Schedule",
+  },
+  {
+    href: "/accepted-papers",
+    label: "Accepted Papers",
+  },
+  {
+    href: "/camera-ready-submission",
+    label: "Camera Ready Submission",
+  },
+  {
+    href: "/keynote-speakers",
+    label: "Keynote Speakers",
+  },
+];
+
 const MORE_LINKS = [
+  {
+    href: "/call-for-papers",
+    label: "Call for Papers",
+    className: "",
+  },
+  {
+    href: "/registration",
+    label: "Registration",
+    className: "border-t border-gray-200",
+  },
   {
     href: "/student-volunteers",
     label: "Student Volunteers",
-    className: "",
+    className: "border-t border-gray-200",
   },
   {
     href: "/directions",
@@ -54,29 +83,33 @@ const MORE_LINKS = [
   },
 ];
 
-const EXTRA_LINKS = [
-  {
-    href: "/accepted-papers",
-    label: "Accepted Papers",
-  },
-  {
-    href: "/registration",
-    label: "Registration",
-  },
-  {
-    href: "/camera-ready-submission",
-    label: "Camera Ready Submission",
-  },
-  {
-    href: "/keynote-speakers",
-    label: "Keynote Speakers",
-  },
-];
-
 export function Header() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
+
+  const isActive = (href: string) =>
+    href === "/"
+      ? pathname === "/"
+      : pathname === href || pathname.startsWith(`${href}/`);
+
+  const committeesActive = COMMITTEES_LINKS.some((link) => isActive(link.href));
+  const moreActive = MORE_LINKS.some((link) => isActive(link.href));
+
+  const desktopLinkClass = (active: boolean) =>
+    `link-underline whitespace-nowrap px-3 py-2 text-sm font-medium text-foreground${
+      active ? " link-underline-active" : ""
+    }`;
+
+  const desktopDropdownItemClass = (extraClassName: string) =>
+    `block px-4 py-2 text-sm text-foreground hover:text-primary transition-colors duration-200 ${extraClassName}`;
+
+  const mobileLinkClass =
+    "block px-3 py-2 text-sm font-medium text-foreground hover:text-primary hover:rounded-md transition-colors";
+
+  const mobileSubLinkClass =
+    "block px-3 py-2 text-sm text-foreground hover:text-primary hover:rounded-md transition-colors";
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -93,7 +126,6 @@ export function Header() {
     <header className="sticky top-0 z-50 bg-white border-b border-gray-200">
       <div className="max-w-8xl mx-auto px-4 sm:px-6">
         <div className="flex justify-between items-center h-20">
-
           <Link href="/" className="flex items-center gap-2">
             <Image
               src="/icon.jpeg"
@@ -105,67 +137,93 @@ export function Header() {
             <span className="text-xl font-bold text-primary">ICCoSD-26</span>
           </Link>
 
-
           <nav className="hidden lg:flex items-center gap-1">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="link-underline whitespace-nowrap px-3 py-2 text-sm font-medium text-foreground"
-              >
-                {link.label}
-              </Link>
-            ))}
-
+            {NAV_LINKS.map((link) => {
+              const active = isActive(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={active ? "page" : undefined}
+                  className={desktopLinkClass(active)}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
 
             <div className="relative group">
-              <button className="link-underline px-3 py-2 text-sm font-medium text-foreground flex items-center gap-1 group-hover:text-primary transition-colors duration-300">
+              <button
+                type="button"
+                className={`${desktopLinkClass(committeesActive)} flex items-center gap-1`}
+              >
                 Committees
                 <ChevronDown className="w-4 h-4 group-hover:rotate-180 transition-transform duration-300" />
               </button>
-              <div className="absolute left-0 mt-0 w-48 bg-white border border-gray-200 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-1 group-hover:translate-y-0">
-                {COMMITTEES_LINKS.map((link) => (
-                  <IntentLink
-                    key={link.href}
-                    href={link.href}
-                    className={`block px-4 py-2 text-sm text-foreground hover:text-primary transition-colors duration-200 ${link.className}`}
-                  >
-                    {link.label}
-                  </IntentLink>
-                ))}
+              <div className="absolute left-0 mt-0 w-52 bg-white border border-gray-200 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-1 group-hover:translate-y-0">
+                {COMMITTEES_LINKS.map((link) => {
+                  const active = isActive(link.href);
+                  return (
+                    <IntentLink
+                      key={link.href}
+                      href={link.href}
+                      aria-current={active ? "page" : undefined}
+                      className={desktopDropdownItemClass(link.className)}
+                    >
+                      <span
+                        className={`link-underline${active ? " link-underline-active" : ""}`}
+                      >
+                        {link.label}
+                      </span>
+                    </IntentLink>
+                  );
+                })}
               </div>
             </div>
 
-            {EXTRA_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="link-underline whitespace-nowrap px-3 py-2 text-sm font-medium text-foreground"
-              >
-                {link.label}
-              </Link>
-            ))}
-
+            {EXTRA_LINKS.map((link) => {
+              const active = isActive(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={active ? "page" : undefined}
+                  className={desktopLinkClass(active)}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
 
             <div className="relative group">
-              <button className="link-underline px-3 py-2 text-sm font-medium text-foreground flex items-center gap-1 group-hover:text-primary transition-colors duration-300">
+              <button
+                type="button"
+                className={`${desktopLinkClass(moreActive)} flex items-center gap-1`}
+              >
                 More
                 <ChevronDown className="w-4 h-4 group-hover:rotate-180 transition-transform duration-300" />
               </button>
-              <div className="absolute left-0 mt-0 w-48 bg-white border border-gray-200 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-1 group-hover:translate-y-0">
-                {MORE_LINKS.map((link) => (
-                  <IntentLink
-                    key={link.href}
-                    href={link.href}
-                    className={`block px-4 py-2 text-sm text-foreground hover:text-primary transition-colors duration-200 ${link.className}`}
-                  >
-                    {link.label}
-                  </IntentLink>
-                ))}
+              <div className="absolute right-0 mt-0 w-52 bg-white border border-gray-200 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-1 group-hover:translate-y-0">
+                {MORE_LINKS.map((link) => {
+                  const active = isActive(link.href);
+                  return (
+                    <IntentLink
+                      key={link.href}
+                      href={link.href}
+                      aria-current={active ? "page" : undefined}
+                      className={desktopDropdownItemClass(link.className)}
+                    >
+                      <span
+                        className={`link-underline${active ? " link-underline-active" : ""}`}
+                      >
+                        {link.label}
+                      </span>
+                    </IntentLink>
+                  );
+                })}
               </div>
             </div>
           </nav>
-
 
           <div className="hidden lg:flex items-center gap-4">
             <button
@@ -200,7 +258,6 @@ export function Header() {
             </div>
           </div>
 
-
           <div className="flex lg:hidden items-center gap-2 shrink-0">
             <Image
               src="/ieee.avif"
@@ -219,8 +276,10 @@ export function Header() {
               draggable={false}
             />
             <button
+              type="button"
               onClick={() => setIsOpen(!isOpen)}
               className="text-foreground hover:text-primary transition-colors"
+              aria-label={isOpen ? "Close menu" : "Open menu"}
             >
               {isOpen ? (
                 <X className="w-6 h-6" />
@@ -233,7 +292,6 @@ export function Header() {
 
         <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
 
-
         {isOpen && (
           <nav className="lg:hidden pb-4 space-y-1">
             <button
@@ -242,23 +300,32 @@ export function Header() {
                 setSearchOpen(true);
                 setIsOpen(false);
               }}
-              className="w-full text-left px-3 py-2 text-sm font-medium text-foreground hover:text-primary hover:rounded-md transition-colors flex items-center gap-2"
+              className="w-full text-left px-3 py-2 text-sm font-medium text-foreground hover:bg-yellow-50 rounded-md transition-colors flex items-center gap-2"
             >
               <Search className="w-4 h-4" />
               Search
             </button>
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="block px-3 py-2 text-sm font-medium text-foreground hover:text-primary hover:rounded-md transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
-
+            {NAV_LINKS.map((link) => {
+              const active = isActive(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => setIsOpen(false)}
+                  className={mobileLinkClass}
+                >
+                  <span
+                    className={`link-underline${active ? " link-underline-active" : ""}`}
+                  >
+                    {link.label}
+                  </span>
+                </Link>
+              );
+            })}
 
             <button
+              type="button"
               onClick={() =>
                 setOpenDropdown(
                   openDropdown === "committees" ? null : "committees",
@@ -266,58 +333,93 @@ export function Header() {
               }
               className="w-full text-left px-3 py-2 text-sm font-medium text-foreground hover:text-primary hover:rounded-md transition-colors flex items-center justify-between"
             >
-              Committees
+              <span
+                className={`link-underline${committeesActive ? " link-underline-active" : ""}`}
+              >
+                Committees
+              </span>
               <ChevronDown
                 className={`w-4 h-4 transition-transform ${openDropdown === "committees" ? "rotate-180" : ""}`}
               />
             </button>
             {openDropdown === "committees" && (
               <div className="pl-4 space-y-1">
-                {COMMITTEES_LINKS.map((link) => (
-                  <IntentLink
-                    key={link.href}
-                    href={link.href}
-                    className="block px-3 py-2 text-sm text-foreground hover:text-primary hover:rounded-md transition-colors"
-                  >
-                    {link.label}
-                  </IntentLink>
-                ))}
+                {COMMITTEES_LINKS.map((link) => {
+                  const active = isActive(link.href);
+                  return (
+                    <IntentLink
+                      key={link.href}
+                      href={link.href}
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => setIsOpen(false)}
+                      className={mobileSubLinkClass}
+                    >
+                      <span
+                        className={`link-underline${active ? " link-underline-active" : ""}`}
+                      >
+                        {link.label}
+                      </span>
+                    </IntentLink>
+                  );
+                })}
               </div>
             )}
 
-            {EXTRA_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="block px-3 py-2 text-sm font-medium text-foreground hover:text-primary hover:rounded-md transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
-
+            {EXTRA_LINKS.map((link) => {
+              const active = isActive(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => setIsOpen(false)}
+                  className={mobileLinkClass}
+                >
+                  <span
+                    className={`link-underline${active ? " link-underline-active" : ""}`}
+                  >
+                    {link.label}
+                  </span>
+                </Link>
+              );
+            })}
 
             <button
+              type="button"
               onClick={() =>
                 setOpenDropdown(openDropdown === "more" ? null : "more")
               }
               className="w-full text-left px-3 py-2 text-sm font-medium text-foreground hover:text-primary hover:rounded-md transition-colors flex items-center justify-between"
             >
-              More
+              <span
+                className={`link-underline${moreActive ? " link-underline-active" : ""}`}
+              >
+                More
+              </span>
               <ChevronDown
                 className={`w-4 h-4 transition-transform ${openDropdown === "more" ? "rotate-180" : ""}`}
               />
             </button>
             {openDropdown === "more" && (
               <div className="pl-4 space-y-1">
-                {MORE_LINKS.map((link) => (
-                  <IntentLink
-                    key={link.href}
-                    href={link.href}
-                    className="block px-3 py-2 text-sm text-foreground hover:text-primary hover:rounded-md transition-colors"
-                  >
-                    {link.label}
-                  </IntentLink>
-                ))}
+                {MORE_LINKS.map((link) => {
+                  const active = isActive(link.href);
+                  return (
+                    <IntentLink
+                      key={link.href}
+                      href={link.href}
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => setIsOpen(false)}
+                      className={mobileSubLinkClass}
+                    >
+                      <span
+                        className={`link-underline${active ? " link-underline-active" : ""}`}
+                      >
+                        {link.label}
+                      </span>
+                    </IntentLink>
+                  );
+                })}
               </div>
             )}
           </nav>

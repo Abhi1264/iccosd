@@ -180,7 +180,9 @@ const SEARCH_PAGES: Array<{ href: string; label: string; text: string }> = [
       siteConfig.submission.description,
       siteConfig.submission.paperSize,
       siteConfig.submission.templateBody,
-      siteConfig.submission.templates.map((template) => template.label).join(" "),
+      siteConfig.submission.templates
+        .map((template) => template.label)
+        .join(" "),
       siteConfig.submission.step,
       siteConfig.submission.cmtLead,
       siteConfig.submission.policyBody,
@@ -191,7 +193,45 @@ const SEARCH_PAGES: Array<{ href: string; label: string; text: string }> = [
   {
     href: "/keynote-speakers",
     label: "Keynote Speakers",
-    text: "Keynote invited talks speakers plenary",
+    text: [
+      "Keynote invited talks speakers plenary",
+      siteConfig.keynoteSpeakers.featuredSpeakers
+        .map(
+          (speaker) =>
+            `${speaker.name} ${speaker.position} ${speaker.affiliation}`,
+        )
+        .join(" "),
+    ].join("\n"),
+  },
+  {
+    href: "/programme-schedule",
+    label: "Programme Schedule",
+    text: [
+      siteConfig.programmeSchedule.description,
+      siteConfig.programmeSchedule.overviewBody,
+      siteConfig.programmeSchedule.venues.join(" "),
+      siteConfig.programmeSchedule.days
+        .map((day) =>
+          [
+            day.title,
+            day.mainEvents.map((e) => `${e.time} ${e.event}`).join(" "),
+            day.parallelBlocks
+              .map((block) =>
+                [
+                  block.breakBefore ?? "",
+                  block.sessions.map((s) => `${s.track} ${s.chairs}`).join(" "),
+                  block.slots
+                    .map((slot) => `${slot.time} ${slot.papers.join(" ")}`)
+                    .join(" "),
+                ].join(" "),
+              )
+              .join(" "),
+            day.closingSectionTitle,
+            day.closingEvents.map((e) => `${e.time} ${e.event}`).join(" "),
+          ].join(" "),
+        )
+        .join(" "),
+    ].join("\n"),
   },
   {
     href: "/accepted-papers",

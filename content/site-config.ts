@@ -9,8 +9,7 @@
 export const paperSubmissionClosesDate = "~~15 July 2026~~ 22 July 2026";
 export const acceptanceNotificationDate =
   "~~30 September 2026~~ 9 October 2026";
-export const cameraReadyManuscriptDate =
-  "~~15 October 2026~~ 15 November 2026";
+export const cameraReadyManuscriptDate = "~~15 October 2026~~ 15 November 2026";
 export const registrationDeadlineDate = "~~01 November 2026~~ 8 November 2026";
 
 const registrationPortalUrl =
@@ -28,8 +27,8 @@ export const siteConfig = {
     heroDate: "17th - 18th December, 2026\n(Hybrid Mode)",
     organizedBy:
       "Department of Electronics and Communication Engineering\nBirla Institute of Technology, Mesra, Ranchi",
-    heroCTA: "Register Now",
-    heroCTALink: "/registration",
+    heroCTA: "Programme Schedule",
+    heroCTALink: "/programme-schedule",
     heroImageUrl: "/hero-conference.png",
     heroImageUrlMobile: "/hero-conference-mobile.png",
     institution:
@@ -156,7 +155,11 @@ At least one author of each accepted paper must register to present. Participati
     quickLinks: [
       { title: "Call for Papers", href: "/call-for-papers", icon: "FileText" },
       { title: "Registration", href: "/registration", icon: "ClipboardList" },
-      { title: "Camera Ready Submission", href: "/camera-ready-submission", icon: "FileText" },
+      {
+        title: "Camera Ready Submission",
+        href: "/camera-ready-submission",
+        icon: "FileText",
+      },
       { title: "Keynote Speakers", href: "/keynote-speakers", icon: "Users" },
       { title: "Directions", href: "/directions", icon: "MapPin" },
       { title: "Committee", href: "/committee/organizing", icon: "Building2" },
@@ -193,6 +196,7 @@ At least one author of each accepted paper must register to present. Participati
         links: [
           { label: "About", href: "/about" },
           { label: "Call for Papers", href: "/call-for-papers" },
+          { label: "Programme Schedule", href: "/programme-schedule" },
           { label: "Accepted Papers", href: "/accepted-papers" },
           { label: "Registration", href: "/registration" },
         ],
@@ -385,7 +389,11 @@ Important: At least one author of each accepted paper must register under the "A
           position: "BIT Mesra",
         },
         { title: "TPC Chair", name: "Dr. Vijay Nath", position: "BIT Mesra" },
-        { title: "TPC Chair", name: "Dr. Md. Afaque Azam", position: "BIT Mesra" },
+        {
+          title: "TPC Chair",
+          name: "Dr. Md. Afaque Azam",
+          position: "BIT Mesra",
+        },
         {
           title: "TPC Chair",
           name: "Dr. Sandeep Mukherjee",
@@ -950,8 +958,8 @@ For any other queries not covered above, please don't hesitate to contact us at 
       },
       {
         name: "Prof. Alexander Kocian",
-        position: "Dept. of Engineering",
-        affiliation: "University of Basilicata, Italy",
+        position: "Department of Computer Science",
+        affiliation: "University of Pisa, Italy",
         imageUrl: "/speakers/image2.jpeg",
       },
       {
@@ -961,34 +969,28 @@ For any other queries not covered above, please don't hesitate to contact us at 
         imageUrl: "/speakers/image3.jpeg",
       },
       {
-        name: "Prof. Bidyadhar Subudhi",
-        position: "School of Electrical Sciences",
-        affiliation: "Indian Institute of Technology Goa",
-        imageUrl: "/speakers/image4.jpeg",
+        name: "Dr. Aatmesh Shrivastava",
+        position: "Department of Electrical and Computer Engineering",
+        affiliation: "Northeastern University, Boston, USA",
+        imageUrl: "/speakers/image8.jpeg",
       },
       {
         name: "Prof. Tapan K. Gandhi",
-        position: "Dept. of Electrical Engineering",
+        position: "Department of Electrical Engineering",
         affiliation: "Indian Institute of Technology, Delhi",
         imageUrl: "/speakers/image5.jpeg",
       },
       {
-        name: "Prof. Vikram M. Gadre",
-        position: "Dept. of Electrical Engineering",
-        affiliation: "Indian Institute of Technology Bombay",
-        imageUrl: "/speakers/image6.jpeg",
+        name: "Dr. Jyoti Mansukhani",
+        position: "Scientist ‘G’ and Technology Director",
+        affiliation: "Directorate of Range Systems, DRDL, Hyderabad",
+        imageUrl: null,
       },
       {
         name: "Dr. Satyasai Jagannath Nanda",
-        position: "Dept. of Electronics and Communication Engineering",
-        affiliation: "Malaviya National Institute of Technology Jaipur",
+        position: "Department of Electronics and Communication Engineering",
+        affiliation: "Malaviya National Institute of Technology, Jaipur",
         imageUrl: "/speakers/image7.png",
-      },
-      {
-        name: "Dr. Aatmesh Shrivastava",
-        position: "Dept. of Electrical and Computer Engineering",
-        affiliation: "Northeastern University, Boston, Massachusetts, United States",
-        imageUrl: "/speakers/image8.jpeg",
       },
     ],
     sections: {
@@ -1245,7 +1247,10 @@ For any other queries not covered above, please don't hesitate to contact us at 
             title:
               "Thermally Enhanced Ultra-Wide Bandgap AlN/AlGaN/AlN-on-Diamond HEMTs Incorporating Field Plate Structure for Next-Generation High-Power Applications",
             authors: ["Anant Kushwaha", "Santashraya Prasad"],
-            emails: ["phdec10051.24@bitmesra.ac.in", "s.prashad@bitmesra.ac.in"],
+            emails: [
+              "phdec10051.24@bitmesra.ac.in",
+              "s.prashad@bitmesra.ac.in",
+            ],
           },
           {
             serialNumber: 9,
@@ -1490,8 +1495,7 @@ For any other queries not covered above, please don't hesitate to contact us at 
           {
             serialNumber: 2,
             paperId: "132",
-            title:
-              "IoT-Based Smart Traffic Controller for Hilly Blind Curves",
+            title: "IoT-Based Smart Traffic Controller for Hilly Blind Curves",
             authors: [
               "Krosuri Lakshmi Revathi",
               "Krishna Puppala",
@@ -1665,7 +1669,10 @@ For any other queries not covered above, please don't hesitate to contact us at 
             title:
               "A Mechanically Coupled Annular Support Beam MEMS Touch Mode Capacitive Pressure Sensor with Accurate Low-Pressure Measurement with Circular Silicon Diaphragm Structure",
             authors: ["Shabana S", "Sumit Jindal"],
-            emails: ["shabana.s2025@vitstudent.ac.in", "sumit.jindal@vit.ac.in"],
+            emails: [
+              "shabana.s2025@vitstudent.ac.in",
+              "sumit.jindal@vit.ac.in",
+            ],
           },
           {
             serialNumber: 15,
@@ -1718,11 +1725,7 @@ For any other queries not covered above, please don't hesitate to contact us at 
             paperId: "144",
             title:
               "Permutation Driven Reversible Image Watermarking Using a Multi-Cover Averaging Strategy",
-            authors: [
-              "Ande Bharghav",
-              "Dola Sundeep",
-              "Ramakrishna Vadlamudi",
-            ],
+            authors: ["Ande Bharghav", "Dola Sundeep", "Ramakrishna Vadlamudi"],
             emails: [
               "bhargav.chanti@gmail.com",
               "sundeepdola@gmail.com",
@@ -2022,6 +2025,320 @@ For any other queries not covered above, please don't hesitate to contact us at 
               "Robust Multi-Task Stuttering Assessment Using a Hybrid CNN–LSTM Network with MFCC Features and Speech Data Augmentation",
             authors: ["Afrin Alam"],
             emails: ["phdcs10055.23@bitmesra.ac.in"],
+          },
+        ],
+      },
+    ],
+  },
+  // Programme Schedule page
+  programmeSchedule: {
+    title: "Programme Schedule | ICCoSD-26",
+    description:
+      "Complete two-day programme schedule, keynote & invited talks, parallel technical sessions, session chairs, and valedictory function for ICCoSD-2026 (17–18 December 2026).",
+    heroTitle: "Programme Schedule",
+    heroSubtitle: "ICCoSD-2026 | 17–18 December 2026 | BIT Mesra, Ranchi",
+    heroImage: "/hero-conference.png",
+    heroImageUrlMobile: "/hero-conference-mobile.png",
+    overviewTitle: "Conference Programme Overview",
+    overviewBody:
+      "International Conference on Communication and Smart Devices (ICCoSD-2026) — “From Silicon to Intelligence”, organized by the Department of Electronics and Communication Engineering, Birla Institute of Technology, Mesra, Ranchi, India.",
+    venues: [
+      "ECE Seminar Room, Main Building",
+      "Signal Processing Lab ECE, Main Building",
+      "Seminar Hall-II, R&D Building",
+    ],
+    days: [
+      {
+        id: "day-1",
+        shortLabel: "Day 1: 17 Dec",
+        title: "DAY 1: THURSDAY, 17 DECEMBER 2026",
+        mainEvents: [
+          {
+            time: "09:00 AM",
+            event:
+              "Conference registration and delegates welcome (Venue: CAT Hall, BIT Mesra)",
+          },
+          {
+            time: "10:00–10:05 AM",
+            event:
+              "Conference inauguration – arrival of dignitaries, institute prayer, lighting of ceremonial lamp and felicitation",
+          },
+          {
+            time: "10:05–10:35 AM",
+            event:
+              "Welcome address and conference overview by Convenor, ICCoSD-2026; remarks by Head, ECE; address by Honourable Vice Chancellor; address by Chief Guest; address by Guest of Honour",
+          },
+          {
+            time: "10:40–10:45 AM",
+            event:
+              "Release of Conference Souvenir; Vote of thanks; National anthem",
+          },
+          {
+            time: "10:45 AM",
+            event: "High tea (Venue: CAT Hall)",
+          },
+          {
+            time: "11:00 AM",
+            event:
+              "Plenary talk by Dr. Haruyuki Hiratani – CEO, Takasago Fluidic Systems, Takasago Electric, Japan",
+          },
+          {
+            time: "12:00 PM",
+            event:
+              "Keynote talk by Dr. Jyoti Mansukhani, Scientist 'G', Technology Director, Directorate of Range Systems, DRDL, Hyderabad",
+          },
+          {
+            time: "01:15 PM",
+            event: "Lunch break (Venue: IGH)",
+          },
+          {
+            time: "2:30 PM",
+            event:
+              "Invited talk 1 by Prof. Tapan K. Gandhi, Dept. of Electrical Engineering, Indian Institute of Technology, Delhi",
+          },
+          {
+            time: "4:30 PM",
+            event:
+              "Invited talk 2 by Prof. Juan Rafael Orozco-Arroyave, School of Engineering, Universidad de Antioquia, Medellín, Colombia",
+          },
+        ],
+        parallelSessionsId: "day-1-parallel-sessions",
+        parallelSessionsTitle: "Parallel Technical Sessions",
+        parallelBlocks: [
+          {
+            breakBefore: null as string | null,
+            sessions: [
+              {
+                track: "VLSI & Embedded Systems",
+                chairs:
+                  "Dr. Sudip Sahana, Dr. Vijay Nath, Mr. Dheeraj, Mr. Anant, Mr. Sachin",
+              },
+              {
+                track: "Signal & Image Processing",
+                chairs:
+                  "Dr. S. J. Nanda, Dr. Rupesh K. Sinha, Mr. Hiranmoy, Mr. Ankur, Nilanjan",
+              },
+              {
+                track: "Next Generation Communication Systems",
+                chairs:
+                  "Dr. Jyoti Mansukhani, Dr. Vishal H Shah, Dr. Bibha Kumari, Mr. Tara, Smrutipraghya",
+              },
+            ],
+            slots: [
+              {
+                time: "03:30 PM",
+                papers: ["ICCSOD 002", "ICCSOD 130", "ICCSOD 122"],
+              },
+              {
+                time: "03:42 PM",
+                papers: ["ICCSOD 231", "ICCSOD 144", "ICCSOD 139"],
+              },
+              {
+                time: "03:54 PM",
+                papers: ["ICCSOD 232", "ICCSOD 148", "ICCSOD 150"],
+              },
+              {
+                time: "04:06 PM",
+                papers: ["ICCSOD 235", "ICCSOD 213", "ICCSOD 152"],
+              },
+              {
+                time: "04:18 PM",
+                papers: ["ICCSOD 253", "ICCSOD 418", "ICCSOD 399"],
+              },
+            ],
+          },
+          {
+            breakBefore: "Tea Break",
+            sessions: [
+              {
+                track: "Sensors and Devices",
+                chairs:
+                  "Dr. Vinod Belwanshi, Dr. Afaq Azam, Mr. Kishun mandal, Samiddho, Nikhat",
+              },
+              {
+                track: "Next Generation Communication Systems",
+                chairs:
+                  "Dr. S. Kanungo, Dr. G K Mishra, Ms angeeta, Shagufta, Smrutipragya",
+              },
+              {
+                track: "Signal & Image Processing",
+                chairs:
+                  "Dr. Itu Snigdh, Dr. Richa Mishra, Ms Veena Toppo, Vandana, Jyoti",
+              },
+            ],
+            slots: [
+              {
+                time: "05:30 PM",
+                papers: ["ICCSOD 123", "ICCSOD 177", "ICCSOD 239"],
+              },
+              {
+                time: "05:42 PM",
+                papers: ["ICCSOD 125", "ICCSOD 298", "ICCSOD 323"],
+              },
+              {
+                time: "05:54 PM",
+                papers: ["ICCSOD 132", "ICCSOD 304", "ICCSOD 244"],
+              },
+              {
+                time: "06:06 PM",
+                papers: ["ICCSOD 145", "ICCSOD 354", "ICCSOD 268"],
+              },
+            ],
+          },
+        ],
+        closingSectionId: "day-1-evening",
+        closingSectionTitle: "Evening Programme",
+        closingEvents: [
+          {
+            time: "06:30 PM",
+            event: "Cultural programme (Venue: CAT Hall, BIT Mesra)",
+          },
+          {
+            time: "07:30 PM",
+            event: "Gala Dinner (Venue: IGH, BIT Mesra)",
+          },
+        ],
+      },
+      {
+        id: "day-2",
+        shortLabel: "Day 2: 18 Dec",
+        title: "DAY 2: FRIDAY, 18 DECEMBER 2026",
+        mainEvents: [
+          {
+            time: "10:00 AM",
+            event:
+              "Invited talk 3 by Dr. Satyasai Jagannath Nanda, Dept. of Electronics and Communication Engineering, Malaviya National Institute of Technology (MNIT) Jaipur",
+          },
+          {
+            time: "11:00 AM",
+            event: "Tea break",
+          },
+          {
+            time: "11:15 AM",
+            event:
+              "Invited talk 4 by Dr. Aatmesh Shrivastava, Dept. of Electrical and Computer Engineering, Northeastern University, Boston, Massachusetts, United States",
+          },
+          {
+            time: "01:30 PM",
+            event: "Lunch break (Venue: IGH)",
+          },
+          {
+            time: "02:30 PM",
+            event:
+              "Invited talk 5 by Prof. Alexander Kocian, Department of Computer Science, University of Pisa, Italy",
+          },
+        ],
+        parallelSessionsId: "day-2-parallel-sessions",
+        parallelSessionsTitle: "Parallel Technical Sessions",
+        parallelBlocks: [
+          {
+            breakBefore: null as string | null,
+            sessions: [
+              {
+                track: "VLSI & Embedded Systems",
+                chairs:
+                  "Dr. P.L. Bora, Dr. Santashraya, Mr. Nageswar, Yuvraj, Pallavi",
+              },
+              {
+                track: "Next Generation Communication Systems",
+                chairs:
+                  "Dr. J K samvirt, Dr. Sandeep Mukherjee, Mr. Birender Karmali, Preety, Anshu",
+              },
+              {
+                track: "Sensors and Devices",
+                chairs:
+                  "Dr. Biswajit karan, Dr. Sanjeet Kumar, Mr. David Rundra, Nilanjan, Anant",
+              },
+            ],
+            slots: [
+              {
+                time: "12:15 PM",
+                papers: ["ICCSOD 254", "ICCSOD 358", "ICCSOD 229"],
+              },
+              {
+                time: "12:27 PM",
+                papers: ["ICCSOD 305", "ICCSOD 387", "ICCSOD 236"],
+              },
+              {
+                time: "12:39 PM",
+                papers: ["ICCSOD 306", "ICCSOD 158", "ICCSOD 242"],
+              },
+              {
+                time: "12:51 PM",
+                papers: ["ICCSOD 307", "ICCSOD 410", "ICCSOD 247"],
+              },
+              {
+                time: "1:03 PM",
+                papers: ["ICCSOD 308", "ICCSOD 273", "ICCSOD 249"],
+              },
+              {
+                time: "1:15 PM",
+                papers: ["ICCSOD 286", "ICCSOD 287", "ICCSOD 259"],
+              },
+            ],
+          },
+          {
+            breakBefore: "Lunch break",
+            sessions: [
+              {
+                track: "Sensors and Devices",
+                chairs:
+                  "Dr. Arnapurna Panda, Dr. Dileep Upadhyay, Mr. Hiranmoy, Nikhat, Sashi",
+              },
+              {
+                track: "Signal & Image Processing",
+                chairs:
+                  "Dr. Rashmi Panda, Dr. Subham Anand, Mr. Dheeraj, Anshu, Sachin",
+              },
+              {
+                track: "Signal & Image Processing",
+                chairs:
+                  "Dr. Satyasai J. Nanda, Dr. S. S. Sahu, Dr. Bibha, Jyoti, Ankur",
+              },
+            ],
+            slots: [
+              {
+                time: "03:30 PM",
+                papers: ["ICCSOD 269", "ICCSOD 296", "ICCSOD 352"],
+              },
+              {
+                time: "03:42 PM",
+                papers: ["ICCSOD 271", "ICCSOD 303", "ICCSOD 356"],
+              },
+              {
+                time: "03:54 PM",
+                papers: ["ICCSOD 272", "ICCSOD 311", "ICCSOD 415"],
+              },
+              {
+                time: "04:06 PM",
+                papers: ["ICCSOD 310", "ICCSOD 328", "ICCSOD 417"],
+              },
+              {
+                time: "04:18 PM",
+                papers: ["ICCSOD 330", "ICCSOD 349", "ICCSOD 218"],
+              },
+              {
+                time: "04:30 PM",
+                papers: ["ICCSOD 391", "ICCSOD 350", ""],
+              },
+            ],
+          },
+        ],
+        closingSectionId: "valedictory-function",
+        closingSectionTitle: "Valedictory Function",
+        closingEvents: [
+          {
+            time: "04:45–05:45 PM",
+            event:
+              "Arrival of dignitaries; Institute Prayer; Felicitation; welcome address by Convener; address by Chairman Head, ECE; address by Chief Guest, address by Guest of Honour; vote of thanks; certificate distribution; National anthem",
+          },
+          {
+            time: "05:45 PM",
+            event: "High tea (Venue: Seminar Hall-II, R&D Building)",
+          },
+          {
+            time: "06:00 PM",
+            event: "Group photograph (Location: Seminar Hall-II, R&D Building)",
           },
         ],
       },
