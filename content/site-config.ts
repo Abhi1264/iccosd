@@ -958,8 +958,8 @@ For any other queries not covered above, please don't hesitate to contact us at 
       },
       {
         name: "Prof. Alexander Kocian",
-        position: "Department of Computer Science",
-        affiliation: "University of Pisa, Italy",
+        position: "Department of Engineering (DIING)",
+        affiliation: "University of Basilicata, Italy",
         imageUrl: "/speakers/image2.jpeg",
       },
       {
@@ -2244,7 +2244,7 @@ For any other queries not covered above, please don't hesitate to contact us at 
           {
             time: "02:30 PM",
             event:
-              "Invited talk 5 by Prof. Alexander Kocian, Department of Computer Science, University of Pisa, Italy",
+              "Invited talk 5 by Prof. Alexander Kocian, Department of Engineering (DIING), University of Basilicata, Italy",
             meetingUrl:
               "https://us06web.zoom.us/j/83328913771?pwd=e0MFebQAWpm3ukh3OrkhnxkFKAUjjl.1",
           },
