@@ -2034,7 +2034,7 @@ For any other queries not covered above, please don't hesitate to contact us at 
   programmeSchedule: {
     title: "Programme Schedule | ICCoSD-26",
     description:
-      "Complete two-day programme schedule, keynote & invited talks, parallel technical sessions, session chairs, and valedictory function for ICCoSD-2026 (17–18 December 2026).",
+      "Complete two-day programme schedule, online Zoom and Google Meet joining links, keynote & invited talks, parallel technical sessions, and valedictory function for ICCoSD-2026 (17–18 December 2026).",
     heroTitle: "Programme Schedule",
     heroSubtitle: "ICCoSD-2026 | 17–18 December 2026 | BIT Mesra, Ranchi",
     heroImage: "/hero-conference.png",
@@ -2042,64 +2042,77 @@ For any other queries not covered above, please don't hesitate to contact us at 
     overviewTitle: "Conference Programme Overview",
     overviewBody:
       "International Conference on Communication and Smart Devices (ICCoSD-2026) — “From Silicon to Intelligence”, organized by the Department of Electronics and Communication Engineering, Birla Institute of Technology, Mesra, Ranchi, India.",
-    venues: [
-      "ECE Seminar Room, Main Building",
-      "Signal Processing Lab ECE, Main Building",
-      "Seminar Hall-II, R&D Building",
-    ],
     days: [
       {
         id: "day-1",
         shortLabel: "Day 1: 17 Dec",
-        title: "DAY 1: THURSDAY, 17 DECEMBER 2026",
+        title: "Day 1: Thursday, 17 December 2026",
+        venues: [
+          "ECE Seminar Room, Main Building",
+          "Signal Processing Lab ECE, Main Building",
+          "Seminar Hall-II, R&D Building",
+        ],
         mainEvents: [
           {
             time: "09:00 AM",
             event:
               "Conference registration and delegates welcome (Venue: CAT Hall, BIT Mesra)",
+            meetingUrl: null as string | null,
           },
           {
             time: "10:00–10:05 AM",
             event:
               "Conference inauguration – arrival of dignitaries, institute prayer, lighting of ceremonial lamp and felicitation",
+            meetingUrl:
+              "https://us06web.zoom.us/j/83328913771?pwd=e0MFebQAWpm3ukh3OrkhnxkFKAUjjl.1",
           },
           {
             time: "10:05–10:35 AM",
             event:
-              "Welcome address and conference overview by Convenor, ICCoSD-2026; remarks by Head, ECE; address by Honourable Vice Chancellor; address by Chief Guest; address by Guest of Honour",
+              "Welcome address and conference overview by Convenor, ICCoSD-2026; remarks by Head, ECE; address by Dean, FA; address by Chief Guest; address by Guest of Honour",
+            meetingUrl: null as string | null,
           },
           {
             time: "10:40–10:45 AM",
             event:
               "Release of Conference Souvenir; Vote of thanks; National anthem",
+            meetingUrl: null as string | null,
           },
           {
             time: "10:45 AM",
             event: "High tea (Venue: CAT Hall)",
+            meetingUrl: null as string | null,
           },
           {
             time: "11:00 AM",
             event:
-              "Plenary talk by Dr. Haruyuki Hiratani – CEO, Takasago Fluidic Systems, Takasago Electric, Japan",
+              "Plenary talk by Dr. Haruyuki Hiratani – CEO, Takasago Fluidic Systems, Takasago Electric, Japan (Venue: CAT Hall, BIT Mesra)",
+            meetingUrl: null as string | null,
           },
           {
             time: "12:00 PM",
             event:
-              "Keynote talk by Dr. Jyoti Mansukhani, Scientist 'G', Technology Director, Directorate of Range Systems, DRDL, Hyderabad",
+              "Keynote talk by Dr. Jyoti Mansukhani, Technology Director, Directorate of Range Systems, DRDL, Hyderabad (Venue: CAT Hall, BIT Mesra)",
+            meetingUrl: null as string | null,
           },
           {
             time: "01:15 PM",
             event: "Lunch break (Venue: IGH)",
+            meetingUrl: null as string | null,
           },
           {
             time: "2:30 PM",
             event:
               "Invited talk 1 by Prof. Tapan K. Gandhi, Dept. of Electrical Engineering, Indian Institute of Technology, Delhi",
+            meetingUrl:
+              "https://us06web.zoom.us/j/83328913771?pwd=e0MFebQAWpm3ukh3OrkhnxkFKAUjjl.1",
           },
           {
             time: "4:30 PM",
             event:
               "Invited talk 2 by Prof. Juan Rafael Orozco-Arroyave, School of Engineering, Universidad de Antioquia, Medellín, Colombia",
+            meetingUrl:
+              "https://us06web.zoom.us/j/83328913771?pwd=e0MFebQAWpm3ukh3OrkhnxkFKAUjjl.1",
           },
         ],
         parallelSessionsId: "day-1-parallel-sessions",
@@ -2110,40 +2123,37 @@ For any other queries not covered above, please don't hesitate to contact us at 
             sessions: [
               {
                 track: "VLSI & Embedded Systems",
-                chairs:
-                  "Dr. Sudip Sahana, Dr. Vijay Nath, Mr. Dheeraj, Mr. Anant, Mr. Sachin",
+                meetUrl: "https://meet.google.com/nsj-zrxc-uwz",
               },
               {
                 track: "Signal & Image Processing",
-                chairs:
-                  "Dr. S. J. Nanda, Dr. Rupesh K. Sinha, Mr. Hiranmoy, Mr. Ankur, Nilanjan",
+                meetUrl: "https://meet.google.com/xdk-nhxa-ggx",
               },
               {
                 track: "Next Generation Communication Systems",
-                chairs:
-                  "Dr. Jyoti Mansukhani, Dr. Vishal H Shah, Dr. Bibha Kumari, Mr. Tara, Smrutipraghya",
+                meetUrl: "https://meet.google.com/tbk-txzw-gxx",
               },
             ],
             slots: [
               {
                 time: "03:30 PM",
-                papers: ["ICCSOD 002", "ICCSOD 130", "ICCSOD 122"],
+                papers: ["ICCoSD 002", "ICCoSD 130", "ICCoSD 304"],
               },
               {
                 time: "03:42 PM",
-                papers: ["ICCSOD 231", "ICCSOD 144", "ICCSOD 139"],
+                papers: ["ICCoSD 231", "ICCoSD 144", "ICCoSD 139"],
               },
               {
                 time: "03:54 PM",
-                papers: ["ICCSOD 232", "ICCSOD 148", "ICCSOD 150"],
+                papers: ["ICCoSD 232", "ICCoSD 148", "ICCoSD 150"],
               },
               {
                 time: "04:06 PM",
-                papers: ["ICCSOD 235", "ICCSOD 213", "ICCSOD 152"],
+                papers: ["ICCoSD 235", "ICCoSD 311", "ICCoSD 152"],
               },
               {
                 time: "04:18 PM",
-                papers: ["ICCSOD 253", "ICCSOD 418", "ICCSOD 399"],
+                papers: ["ICCoSD 253", "ICCoSD 418", "ICCoSD 399"],
               },
             ],
           },
@@ -2152,36 +2162,33 @@ For any other queries not covered above, please don't hesitate to contact us at 
             sessions: [
               {
                 track: "Sensors and Devices",
-                chairs:
-                  "Dr. Vinod Belwanshi, Dr. Afaq Azam, Mr. Kishun mandal, Samiddho, Nikhat",
+                meetUrl: "https://meet.google.com/nsj-zrxc-uwz",
               },
               {
                 track: "Next Generation Communication Systems",
-                chairs:
-                  "Dr. S. Kanungo, Dr. G K Mishra, Ms angeeta, Shagufta, Smrutipragya",
+                meetUrl: "https://meet.google.com/xdk-nhxa-ggx",
               },
               {
                 track: "Signal & Image Processing",
-                chairs:
-                  "Dr. Itu Snigdh, Dr. Richa Mishra, Ms Veena Toppo, Vandana, Jyoti",
+                meetUrl: "https://meet.google.com/tbk-txzw-gxx",
               },
             ],
             slots: [
               {
                 time: "05:30 PM",
-                papers: ["ICCSOD 123", "ICCSOD 177", "ICCSOD 239"],
+                papers: ["ICCoSD 123", "ICCoSD 177", "ICCoSD 239"],
               },
               {
                 time: "05:42 PM",
-                papers: ["ICCSOD 125", "ICCSOD 298", "ICCSOD 323"],
+                papers: ["ICCoSD 125", "ICCoSD 298", "ICCoSD 323"],
               },
               {
                 time: "05:54 PM",
-                papers: ["ICCSOD 132", "ICCSOD 304", "ICCSOD 244"],
+                papers: ["ICCoSD 132", "ICCoSD 122", "ICCoSD 244"],
               },
               {
                 time: "06:06 PM",
-                papers: ["ICCSOD 145", "ICCSOD 354", "ICCSOD 268"],
+                papers: ["ICCoSD 236", "ICCoSD 354", "ICCoSD 268"],
               },
             ],
           },
@@ -2192,40 +2199,54 @@ For any other queries not covered above, please don't hesitate to contact us at 
           {
             time: "06:30 PM",
             event: "Cultural programme (Venue: CAT Hall, BIT Mesra)",
+            meetingUrl: null as string | null,
           },
           {
             time: "07:30 PM",
             event: "Gala Dinner (Venue: IGH, BIT Mesra)",
+            meetingUrl: null as string | null,
           },
         ],
       },
       {
         id: "day-2",
         shortLabel: "Day 2: 18 Dec",
-        title: "DAY 2: FRIDAY, 18 DECEMBER 2026",
+        title: "Day 2: Friday, 18 December 2026",
+        venues: [
+          "ECE Seminar Room, Main Building",
+          "Signal Processing Lab ECE Dept., Main Building",
+          "Seminar Hall-II, R&D Building",
+        ],
         mainEvents: [
           {
             time: "10:00 AM",
             event:
-              "Invited talk 3 by Dr. Satyasai Jagannath Nanda, Dept. of Electronics and Communication Engineering, Malaviya National Institute of Technology (MNIT) Jaipur",
+              "Invited talk 3 by Dr. Satyasai Jagannath Nanda, Dept. of Electronics and Communication Engineering, Malaviya National Institute of Technology (MNIT) Jaipur (Venue: Seminar Hall-II, R&D Building)",
+            meetingUrl: null as string | null,
           },
           {
             time: "11:00 AM",
             event: "Tea break",
+            meetingUrl: null as string | null,
           },
           {
             time: "11:15 AM",
             event:
               "Invited talk 4 by Dr. Aatmesh Shrivastava, Dept. of Electrical and Computer Engineering, Northeastern University, Boston, Massachusetts, United States",
+            meetingUrl:
+              "https://us06web.zoom.us/j/83328913771?pwd=e0MFebQAWpm3ukh3OrkhnxkFKAUjjl.1",
           },
           {
             time: "01:30 PM",
             event: "Lunch break (Venue: IGH)",
+            meetingUrl: null as string | null,
           },
           {
             time: "02:30 PM",
             event:
               "Invited talk 5 by Prof. Alexander Kocian, Department of Computer Science, University of Pisa, Italy",
+            meetingUrl:
+              "https://us06web.zoom.us/j/83328913771?pwd=e0MFebQAWpm3ukh3OrkhnxkFKAUjjl.1",
           },
         ],
         parallelSessionsId: "day-2-parallel-sessions",
@@ -2236,44 +2257,41 @@ For any other queries not covered above, please don't hesitate to contact us at 
             sessions: [
               {
                 track: "VLSI & Embedded Systems",
-                chairs:
-                  "Dr. P.L. Bora, Dr. Santashraya, Mr. Nageswar, Yuvraj, Pallavi",
+                meetUrl: "https://meet.google.com/mxi-jqpz-ujc",
               },
               {
                 track: "Next Generation Communication Systems",
-                chairs:
-                  "Dr. J K samvirt, Dr. Sandeep Mukherjee, Mr. Birender Karmali, Preety, Anshu",
+                meetUrl: "https://meet.google.com/upd-btez-zui",
               },
               {
                 track: "Sensors and Devices",
-                chairs:
-                  "Dr. Biswajit karan, Dr. Sanjeet Kumar, Mr. David Rundra, Nilanjan, Anant",
+                meetUrl: "https://meet.google.com/tds-zrbb-aqi",
               },
             ],
             slots: [
               {
                 time: "12:15 PM",
-                papers: ["ICCSOD 254", "ICCSOD 358", "ICCSOD 229"],
+                papers: ["ICCoSD 254", "ICCoSD 358", "ICCoSD 229"],
               },
               {
                 time: "12:27 PM",
-                papers: ["ICCSOD 305", "ICCSOD 387", "ICCSOD 236"],
+                papers: ["ICCoSD 305", "ICCoSD 387", "ICCoSD 145"],
               },
               {
                 time: "12:39 PM",
-                papers: ["ICCSOD 306", "ICCSOD 158", "ICCSOD 242"],
+                papers: ["ICCoSD 306", "ICCoSD 158", "ICCoSD 242"],
               },
               {
                 time: "12:51 PM",
-                papers: ["ICCSOD 307", "ICCSOD 410", "ICCSOD 247"],
+                papers: ["ICCoSD 307", "ICCoSD 410", "ICCoSD 247"],
               },
               {
                 time: "1:03 PM",
-                papers: ["ICCSOD 308", "ICCSOD 273", "ICCSOD 249"],
+                papers: ["ICCoSD 308", "ICCoSD 273", "ICCoSD 249"],
               },
               {
                 time: "1:15 PM",
-                papers: ["ICCSOD 286", "ICCSOD 287", "ICCSOD 259"],
+                papers: ["ICCoSD 286", "ICCoSD 287", "ICCoSD 259"],
               },
             ],
           },
@@ -2282,44 +2300,41 @@ For any other queries not covered above, please don't hesitate to contact us at 
             sessions: [
               {
                 track: "Sensors and Devices",
-                chairs:
-                  "Dr. Arnapurna Panda, Dr. Dileep Upadhyay, Mr. Hiranmoy, Nikhat, Sashi",
+                meetUrl: "https://meet.google.com/mxi-jqpz-ujc",
               },
               {
                 track: "Signal & Image Processing",
-                chairs:
-                  "Dr. Rashmi Panda, Dr. Subham Anand, Mr. Dheeraj, Anshu, Sachin",
+                meetUrl: "https://meet.google.com/upd-btez-zui",
               },
               {
                 track: "Signal & Image Processing",
-                chairs:
-                  "Dr. Satyasai J. Nanda, Dr. S. S. Sahu, Dr. Bibha, Jyoti, Ankur",
+                meetUrl: "https://meet.google.com/tds-zrbb-aqi",
               },
             ],
             slots: [
               {
                 time: "03:30 PM",
-                papers: ["ICCSOD 269", "ICCSOD 296", "ICCSOD 352"],
+                papers: ["ICCoSD 269", "ICCoSD 296", "ICCoSD 352"],
               },
               {
                 time: "03:42 PM",
-                papers: ["ICCSOD 271", "ICCSOD 303", "ICCSOD 356"],
+                papers: ["ICCoSD 271", "ICCoSD 303", "ICCoSD 356"],
               },
               {
                 time: "03:54 PM",
-                papers: ["ICCSOD 272", "ICCSOD 311", "ICCSOD 415"],
+                papers: ["ICCoSD 272", "ICCoSD 213", "ICCoSD 415"],
               },
               {
                 time: "04:06 PM",
-                papers: ["ICCSOD 310", "ICCSOD 328", "ICCSOD 417"],
+                papers: ["ICCoSD 310", "ICCoSD 328", "ICCoSD 417"],
               },
               {
                 time: "04:18 PM",
-                papers: ["ICCSOD 330", "ICCSOD 349", "ICCSOD 218"],
+                papers: ["ICCoSD 330", "ICCoSD 349", "ICCoSD 218"],
               },
               {
                 time: "04:30 PM",
-                papers: ["ICCSOD 391", "ICCSOD 350", ""],
+                papers: ["ICCoSD 391", "ICCoSD 350", ""],
               },
             ],
           },
@@ -2331,14 +2346,17 @@ For any other queries not covered above, please don't hesitate to contact us at 
             time: "04:45–05:45 PM",
             event:
               "Arrival of dignitaries; Institute Prayer; Felicitation; welcome address by Convener; address by Chairman Head, ECE; address by Chief Guest, address by Guest of Honour; vote of thanks; certificate distribution; National anthem",
+            meetingUrl: null as string | null,
           },
           {
             time: "05:45 PM",
             event: "High tea (Venue: Seminar Hall-II, R&D Building)",
+            meetingUrl: null as string | null,
           },
           {
             time: "06:00 PM",
             event: "Group photograph (Location: Seminar Hall-II, R&D Building)",
+            meetingUrl: null as string | null,
           },
         ],
       },

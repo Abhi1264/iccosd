@@ -209,17 +209,17 @@ const SEARCH_PAGES: Array<{ href: string; label: string; text: string }> = [
     text: [
       siteConfig.programmeSchedule.description,
       siteConfig.programmeSchedule.overviewBody,
-      siteConfig.programmeSchedule.venues.join(" "),
       siteConfig.programmeSchedule.days
         .map((day) =>
           [
             day.title,
+            day.venues.join(" "),
             day.mainEvents.map((e) => `${e.time} ${e.event}`).join(" "),
             day.parallelBlocks
               .map((block) =>
                 [
                   block.breakBefore ?? "",
-                  block.sessions.map((s) => `${s.track} ${s.chairs}`).join(" "),
+                  block.sessions.map((s) => s.track).join(" "),
                   block.slots
                     .map((slot) => `${slot.time} ${slot.papers.join(" ")}`)
                     .join(" "),
